@@ -8,12 +8,14 @@ import static com.clerk.backend_api.operations.Operations.RequestlessOperation;
 import com.clerk.backend_api.models.operations.CreateTestingTokenRequestBuilder;
 import com.clerk.backend_api.models.operations.CreateTestingTokenResponse;
 import com.clerk.backend_api.operations.CreateTestingToken;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.util.Optional;
 
 
 public class TestingTokens {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     TestingTokens(SDKConfiguration sdkConfiguration) {
@@ -54,7 +56,7 @@ public class TestingTokens {
      */
     public CreateTestingTokenResponse create(Optional<Options> options) throws Exception {
         RequestlessOperation<CreateTestingTokenResponse> operation
-            = new CreateTestingToken.Sync(sdkConfiguration, options);
+            = new CreateTestingToken.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest());
     }
 

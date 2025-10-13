@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.UpdateUserMetadata;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -20,6 +21,7 @@ public class UpdateUserMetadataRequestBuilder {
     private Optional<? extends UpdateUserMetadataRequestBody> requestBody = Optional.empty();
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public UpdateUserMetadataRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -70,7 +72,7 @@ public class UpdateUserMetadataRequestBuilder {
             .build());
 
         RequestOperation<UpdateUserMetadataRequest, UpdateUserMetadataResponse> operation
-              = new UpdateUserMetadata.Sync(sdkConfiguration, options);
+              = new UpdateUserMetadata.Sync(sdkConfiguration, options, _headers);
         UpdateUserMetadataRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

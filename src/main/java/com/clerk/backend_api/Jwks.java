@@ -8,12 +8,14 @@ import static com.clerk.backend_api.operations.Operations.RequestlessOperation;
 import com.clerk.backend_api.models.operations.GetJWKSRequestBuilder;
 import com.clerk.backend_api.models.operations.GetJWKSResponse;
 import com.clerk.backend_api.operations.GetJWKS;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.util.Optional;
 
 
 public class Jwks {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     Jwks(SDKConfiguration sdkConfiguration) {
@@ -54,7 +56,7 @@ public class Jwks {
      */
     public GetJWKSResponse getJWKS(Optional<Options> options) throws Exception {
         RequestlessOperation<GetJWKSResponse> operation
-            = new GetJWKS.Sync(sdkConfiguration, options);
+            = new GetJWKS.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest());
     }
 

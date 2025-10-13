@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.PreviewTemplate;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -21,6 +22,7 @@ public class PreviewTemplateRequestBuilder {
     private Optional<? extends PreviewTemplateRequestBody> requestBody = Optional.empty();
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public PreviewTemplateRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -78,7 +80,7 @@ public class PreviewTemplateRequestBuilder {
             .build());
 
         RequestOperation<PreviewTemplateRequest, PreviewTemplateResponse> operation
-              = new PreviewTemplate.Sync(sdkConfiguration, options);
+              = new PreviewTemplate.Sync(sdkConfiguration, options, _headers);
         PreviewTemplateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

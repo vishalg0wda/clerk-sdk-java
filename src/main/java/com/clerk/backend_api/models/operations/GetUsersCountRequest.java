@@ -67,7 +67,8 @@ public class GetUsersCountRequest {
     private Optional<? extends List<String>> userId;
 
     /**
-     * Returns users that have memberships to the given organizations. For each organization id, the `+` and `-`
+     * Returns users that have memberships to the given organizations. For each organization id, the `+`
+     * and `-`
      * can be prepended to the id, which denote whether the respective organization should be included or
      * excluded from the result set. Accepts up to 100 organization ids.
      */
@@ -76,8 +77,10 @@ public class GetUsersCountRequest {
 
     /**
      * Counts users that match the given query.
-     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-     * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+     * ids, first and last names.
+     * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+     * matches as well.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=query")
     private Optional<String> query;
@@ -134,7 +137,8 @@ public class GetUsersCountRequest {
 
     /**
      * Returns users that had session activity since the given date.
-     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+     * current day.
      * Deprecated in favor of `last_active_at_after`.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -291,7 +295,8 @@ public class GetUsersCountRequest {
     }
 
     /**
-     * Returns users that have memberships to the given organizations. For each organization id, the `+` and `-`
+     * Returns users that have memberships to the given organizations. For each organization id, the `+`
+     * and `-`
      * can be prepended to the id, which denote whether the respective organization should be included or
      * excluded from the result set. Accepts up to 100 organization ids.
      */
@@ -303,8 +308,10 @@ public class GetUsersCountRequest {
 
     /**
      * Counts users that match the given query.
-     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-     * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+     * ids, first and last names.
+     * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+     * matches as well.
      */
     @JsonIgnore
     public Optional<String> query() {
@@ -377,7 +384,8 @@ public class GetUsersCountRequest {
 
     /**
      * Returns users that had session activity since the given date.
-     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+     * current day.
      * Deprecated in favor of `last_active_at_after`.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -550,7 +558,8 @@ public class GetUsersCountRequest {
     }
 
     /**
-     * Returns users that have memberships to the given organizations. For each organization id, the `+` and `-`
+     * Returns users that have memberships to the given organizations. For each organization id, the `+`
+     * and `-`
      * can be prepended to the id, which denote whether the respective organization should be included or
      * excluded from the result set. Accepts up to 100 organization ids.
      */
@@ -562,7 +571,8 @@ public class GetUsersCountRequest {
 
 
     /**
-     * Returns users that have memberships to the given organizations. For each organization id, the `+` and `-`
+     * Returns users that have memberships to the given organizations. For each organization id, the `+`
+     * and `-`
      * can be prepended to the id, which denote whether the respective organization should be included or
      * excluded from the result set. Accepts up to 100 organization ids.
      */
@@ -574,8 +584,10 @@ public class GetUsersCountRequest {
 
     /**
      * Counts users that match the given query.
-     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-     * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+     * ids, first and last names.
+     * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+     * matches as well.
      */
     public GetUsersCountRequest withQuery(String query) {
         Utils.checkNotNull(query, "query");
@@ -586,8 +598,10 @@ public class GetUsersCountRequest {
 
     /**
      * Counts users that match the given query.
-     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-     * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+     * ids, first and last names.
+     * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+     * matches as well.
      */
     public GetUsersCountRequest withQuery(Optional<String> query) {
         Utils.checkNotNull(query, "query");
@@ -746,7 +760,8 @@ public class GetUsersCountRequest {
 
     /**
      * Returns users that had session activity since the given date.
-     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+     * current day.
      * Deprecated in favor of `last_active_at_after`.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -761,7 +776,8 @@ public class GetUsersCountRequest {
 
     /**
      * Returns users that had session activity since the given date.
-     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+     * current day.
      * Deprecated in favor of `last_active_at_after`.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -1063,7 +1079,8 @@ public class GetUsersCountRequest {
 
 
         /**
-         * Returns users that have memberships to the given organizations. For each organization id, the `+` and `-`
+         * Returns users that have memberships to the given organizations. For each organization id, the `+`
+         * and `-`
          * can be prepended to the id, which denote whether the respective organization should be included or
          * excluded from the result set. Accepts up to 100 organization ids.
          */
@@ -1074,7 +1091,8 @@ public class GetUsersCountRequest {
         }
 
         /**
-         * Returns users that have memberships to the given organizations. For each organization id, the `+` and `-`
+         * Returns users that have memberships to the given organizations. For each organization id, the `+`
+         * and `-`
          * can be prepended to the id, which denote whether the respective organization should be included or
          * excluded from the result set. Accepts up to 100 organization ids.
          */
@@ -1087,8 +1105,10 @@ public class GetUsersCountRequest {
 
         /**
          * Counts users that match the given query.
-         * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-         * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+         * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+         * ids, first and last names.
+         * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+         * matches as well.
          */
         public Builder query(String query) {
             Utils.checkNotNull(query, "query");
@@ -1098,8 +1118,10 @@ public class GetUsersCountRequest {
 
         /**
          * Counts users that match the given query.
-         * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-         * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+         * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+         * ids, first and last names.
+         * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+         * matches as well.
          */
         public Builder query(Optional<String> query) {
             Utils.checkNotNull(query, "query");
@@ -1259,7 +1281,8 @@ public class GetUsersCountRequest {
 
         /**
          * Returns users that had session activity since the given date.
-         * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+         * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+         * current day.
          * Deprecated in favor of `last_active_at_after`.
          * 
          * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -1273,7 +1296,8 @@ public class GetUsersCountRequest {
 
         /**
          * Returns users that had session activity since the given date.
-         * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+         * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+         * current day.
          * Deprecated in favor of `last_active_at_after`.
          * 
          * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.

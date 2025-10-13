@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.UpdateJWTTemplate;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -20,6 +21,7 @@ public class UpdateJWTTemplateRequestBuilder {
     private Optional<? extends UpdateJWTTemplateRequestBody> requestBody = Optional.empty();
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public UpdateJWTTemplateRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -70,7 +72,7 @@ public class UpdateJWTTemplateRequestBuilder {
             .build());
 
         RequestOperation<UpdateJWTTemplateRequest, UpdateJWTTemplateResponse> operation
-              = new UpdateJWTTemplate.Sync(sdkConfiguration, options);
+              = new UpdateJWTTemplate.Sync(sdkConfiguration, options, _headers);
         UpdateJWTTemplateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

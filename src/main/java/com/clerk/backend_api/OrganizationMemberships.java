@@ -28,6 +28,7 @@ import com.clerk.backend_api.operations.DeleteOrganizationMembership;
 import com.clerk.backend_api.operations.ListOrganizationMemberships;
 import com.clerk.backend_api.operations.UpdateOrganizationMembership;
 import com.clerk.backend_api.operations.UpdateOrganizationMembershipMetadata;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.String;
@@ -35,6 +36,7 @@ import java.util.Optional;
 
 
 public class OrganizationMemberships {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     OrganizationMemberships(SDKConfiguration sdkConfiguration) {
@@ -47,7 +49,8 @@ public class OrganizationMemberships {
      * <p>Adds a user as a member to the given organization.
      * Only users in the same instance as the organization can be added as members.
      * 
-     * <p>This organization will be the user's [active organization] (https://clerk.com/docs/organizations/overview#active-organization)
+     * <p>This organization will be the user's [active organization]
+     * (https://clerk.com/docs/organizations/overview#active-organization)
      * the next time they create a session, presuming they don't explicitly set a
      * different organization as active before then.
      * 
@@ -63,7 +66,8 @@ public class OrganizationMemberships {
      * <p>Adds a user as a member to the given organization.
      * Only users in the same instance as the organization can be added as members.
      * 
-     * <p>This organization will be the user's [active organization] (https://clerk.com/docs/organizations/overview#active-organization)
+     * <p>This organization will be the user's [active organization]
+     * (https://clerk.com/docs/organizations/overview#active-organization)
      * the next time they create a session, presuming they don't explicitly set a
      * different organization as active before then.
      * 
@@ -82,7 +86,8 @@ public class OrganizationMemberships {
      * <p>Adds a user as a member to the given organization.
      * Only users in the same instance as the organization can be added as members.
      * 
-     * <p>This organization will be the user's [active organization] (https://clerk.com/docs/organizations/overview#active-organization)
+     * <p>This organization will be the user's [active organization]
+     * (https://clerk.com/docs/organizations/overview#active-organization)
      * the next time they create a session, presuming they don't explicitly set a
      * different organization as active before then.
      * 
@@ -102,7 +107,7 @@ public class OrganizationMemberships {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<CreateOrganizationMembershipRequest, CreateOrganizationMembershipResponse> operation
-              = new CreateOrganizationMembership.Sync(sdkConfiguration, options);
+              = new CreateOrganizationMembership.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -142,7 +147,7 @@ public class OrganizationMemberships {
      */
     public ListOrganizationMembershipsResponse list(ListOrganizationMembershipsRequest request, Optional<Options> options) throws Exception {
         RequestOperation<ListOrganizationMembershipsRequest, ListOrganizationMembershipsResponse> operation
-              = new ListOrganizationMemberships.Sync(sdkConfiguration, options);
+              = new ListOrganizationMemberships.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -198,7 +203,7 @@ public class OrganizationMemberships {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateOrganizationMembershipRequest, UpdateOrganizationMembershipResponse> operation
-              = new UpdateOrganizationMembership.Sync(sdkConfiguration, options);
+              = new UpdateOrganizationMembership.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -248,15 +253,17 @@ public class OrganizationMemberships {
                 .userId(userId)
                 .build();
         RequestOperation<DeleteOrganizationMembershipRequest, DeleteOrganizationMembershipResponse> operation
-              = new DeleteOrganizationMembership.Sync(sdkConfiguration, options);
+              = new DeleteOrganizationMembership.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * Merge and update organization membership metadata
      * 
-     * <p>Update an organization membership's metadata attributes by merging existing values with the provided parameters.
-     * Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be merged as well.
+     * <p>Update an organization membership's metadata attributes by merging existing values with the provided
+     * parameters.
+     * Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be
+     * merged as well.
      * You can remove metadata keys at any level by setting their value to `null`.
      * 
      * @return The call builder
@@ -268,8 +275,10 @@ public class OrganizationMemberships {
     /**
      * Merge and update organization membership metadata
      * 
-     * <p>Update an organization membership's metadata attributes by merging existing values with the provided parameters.
-     * Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be merged as well.
+     * <p>Update an organization membership's metadata attributes by merging existing values with the provided
+     * parameters.
+     * Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be
+     * merged as well.
      * You can remove metadata keys at any level by setting their value to `null`.
      * 
      * @param organizationId The ID of the organization to which the membership belongs
@@ -285,8 +294,10 @@ public class OrganizationMemberships {
     /**
      * Merge and update organization membership metadata
      * 
-     * <p>Update an organization membership's metadata attributes by merging existing values with the provided parameters.
-     * Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be merged as well.
+     * <p>Update an organization membership's metadata attributes by merging existing values with the provided
+     * parameters.
+     * Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be
+     * merged as well.
      * You can remove metadata keys at any level by setting their value to `null`.
      * 
      * @param organizationId The ID of the organization to which the membership belongs
@@ -307,7 +318,7 @@ public class OrganizationMemberships {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateOrganizationMembershipMetadataRequest, UpdateOrganizationMembershipMetadataResponse> operation
-              = new UpdateOrganizationMembershipMetadata.Sync(sdkConfiguration, options);
+              = new UpdateOrganizationMembershipMetadata.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

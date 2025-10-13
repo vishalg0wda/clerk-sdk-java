@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.DeleteAWSCredential;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -19,6 +20,7 @@ public class DeleteAWSCredentialRequestBuilder {
     private String id;
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public DeleteAWSCredentialRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -56,7 +58,7 @@ public class DeleteAWSCredentialRequestBuilder {
             .build());
 
         RequestOperation<DeleteAWSCredentialRequest, DeleteAWSCredentialResponse> operation
-              = new DeleteAWSCredential.Sync(sdkConfiguration, options);
+              = new DeleteAWSCredential.Sync(sdkConfiguration, options, _headers);
         DeleteAWSCredentialRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

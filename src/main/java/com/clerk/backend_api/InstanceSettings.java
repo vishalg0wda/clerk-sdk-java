@@ -25,12 +25,14 @@ import com.clerk.backend_api.operations.GetInstance;
 import com.clerk.backend_api.operations.UpdateInstance;
 import com.clerk.backend_api.operations.UpdateInstanceOrganizationSettings;
 import com.clerk.backend_api.operations.UpdateInstanceRestrictions;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.util.Optional;
 
 
 public class InstanceSettings {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     InstanceSettings(SDKConfiguration sdkConfiguration) {
@@ -71,7 +73,7 @@ public class InstanceSettings {
      */
     public GetInstanceResponse get(Optional<Options> options) throws Exception {
         RequestlessOperation<GetInstanceResponse> operation
-            = new GetInstance.Sync(sdkConfiguration, options);
+            = new GetInstance.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest());
     }
 
@@ -110,7 +112,7 @@ public class InstanceSettings {
      */
     public UpdateInstanceResponse update(Optional<? extends UpdateInstanceRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends UpdateInstanceRequestBody>, UpdateInstanceResponse> operation
-              = new UpdateInstance.Sync(sdkConfiguration, options);
+              = new UpdateInstance.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -149,7 +151,7 @@ public class InstanceSettings {
      */
     public UpdateInstanceRestrictionsResponse updateRestrictions(Optional<? extends UpdateInstanceRestrictionsRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends UpdateInstanceRestrictionsRequestBody>, UpdateInstanceRestrictionsResponse> operation
-              = new UpdateInstanceRestrictions.Sync(sdkConfiguration, options);
+              = new UpdateInstanceRestrictions.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -158,9 +160,13 @@ public class InstanceSettings {
      * 
      * <p>Change the domain of a production instance.
      * 
-     * <p>Changing the domain requires updating the [DNS records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social Connection's redirect URLs and setting the new keys in your code.
+     * <p>Changing the domain requires updating the [DNS
+     * records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL
+     * certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social
+     * Connection's redirect URLs and setting the new keys in your code.
      * 
-     * <p>WARNING: Changing your domain will invalidate all current user sessions (i.e. users will be logged out). Also, while your application is being deployed, a small downtime is expected to occur.
+     * <p>WARNING: Changing your domain will invalidate all current user sessions (i.e. users will be logged
+     * out). Also, while your application is being deployed, a small downtime is expected to occur.
      * 
      * @return The call builder
      */
@@ -173,9 +179,13 @@ public class InstanceSettings {
      * 
      * <p>Change the domain of a production instance.
      * 
-     * <p>Changing the domain requires updating the [DNS records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social Connection's redirect URLs and setting the new keys in your code.
+     * <p>Changing the domain requires updating the [DNS
+     * records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL
+     * certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social
+     * Connection's redirect URLs and setting the new keys in your code.
      * 
-     * <p>WARNING: Changing your domain will invalidate all current user sessions (i.e. users will be logged out). Also, while your application is being deployed, a small downtime is expected to occur.
+     * <p>WARNING: Changing your domain will invalidate all current user sessions (i.e. users will be logged
+     * out). Also, while your application is being deployed, a small downtime is expected to occur.
      * 
      * @return The response from the API call
      * @throws Exception if the API call fails
@@ -189,9 +199,13 @@ public class InstanceSettings {
      * 
      * <p>Change the domain of a production instance.
      * 
-     * <p>Changing the domain requires updating the [DNS records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social Connection's redirect URLs and setting the new keys in your code.
+     * <p>Changing the domain requires updating the [DNS
+     * records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL
+     * certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social
+     * Connection's redirect URLs and setting the new keys in your code.
      * 
-     * <p>WARNING: Changing your domain will invalidate all current user sessions (i.e. users will be logged out). Also, while your application is being deployed, a small downtime is expected to occur.
+     * <p>WARNING: Changing your domain will invalidate all current user sessions (i.e. users will be logged
+     * out). Also, while your application is being deployed, a small downtime is expected to occur.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -200,7 +214,7 @@ public class InstanceSettings {
      */
     public ChangeProductionInstanceDomainResponse changeDomain(Optional<? extends ChangeProductionInstanceDomainRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends ChangeProductionInstanceDomainRequestBody>, ChangeProductionInstanceDomainResponse> operation
-              = new ChangeProductionInstanceDomain.Sync(sdkConfiguration, options);
+              = new ChangeProductionInstanceDomain.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -239,7 +253,7 @@ public class InstanceSettings {
      */
     public UpdateInstanceOrganizationSettingsResponse updateOrganizationSettings(Optional<? extends UpdateInstanceOrganizationSettingsRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends UpdateInstanceOrganizationSettingsRequestBody>, UpdateInstanceOrganizationSettingsResponse> operation
-              = new UpdateInstanceOrganizationSettings.Sync(sdkConfiguration, options);
+              = new UpdateInstanceOrganizationSettings.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

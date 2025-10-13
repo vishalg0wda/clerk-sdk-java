@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.GetPublicInterstitial;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -18,6 +19,7 @@ public class GetPublicInterstitialRequestBuilder {
     private GetPublicInterstitialRequest request;
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public GetPublicInterstitialRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -47,7 +49,7 @@ public class GetPublicInterstitialRequestBuilder {
             .build());
 
         RequestOperation<GetPublicInterstitialRequest, GetPublicInterstitialResponse> operation
-              = new GetPublicInterstitial.Sync(sdkConfiguration, options);
+              = new GetPublicInterstitial.Sync(sdkConfiguration, options, _headers);
 
         return operation.handleResponse(operation.doRequest(request));
     }

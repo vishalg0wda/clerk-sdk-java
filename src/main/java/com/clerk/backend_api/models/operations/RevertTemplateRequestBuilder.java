@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.RevertTemplate;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -20,6 +21,7 @@ public class RevertTemplateRequestBuilder {
     private String slug;
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public RevertTemplateRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -64,7 +66,7 @@ public class RevertTemplateRequestBuilder {
             .build());
 
         RequestOperation<RevertTemplateRequest, RevertTemplateResponse> operation
-              = new RevertTemplate.Sync(sdkConfiguration, options);
+              = new RevertTemplate.Sync(sdkConfiguration, options, _headers);
         RevertTemplateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

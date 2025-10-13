@@ -14,6 +14,7 @@ import com.clerk.backend_api.models.operations.UpdateAWSCredentialRequestBuilder
 import com.clerk.backend_api.models.operations.UpdateAWSCredentialResponse;
 import com.clerk.backend_api.operations.DeleteAWSCredential;
 import com.clerk.backend_api.operations.UpdateAWSCredential;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.String;
@@ -21,6 +22,7 @@ import java.util.Optional;
 
 
 public class AwsCredentials {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     AwsCredentials(SDKConfiguration sdkConfiguration) {
@@ -68,7 +70,7 @@ public class AwsCredentials {
                 .id(id)
                 .build();
         RequestOperation<DeleteAWSCredentialRequest, DeleteAWSCredentialResponse> operation
-              = new DeleteAWSCredential.Sync(sdkConfiguration, options);
+              = new DeleteAWSCredential.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -117,7 +119,7 @@ public class AwsCredentials {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateAWSCredentialRequest, UpdateAWSCredentialResponse> operation
-              = new UpdateAWSCredential.Sync(sdkConfiguration, options);
+              = new UpdateAWSCredential.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.DeleteMachineScope;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -20,6 +21,7 @@ public class DeleteMachineScopeRequestBuilder {
     private String otherMachineId;
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public DeleteMachineScopeRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -64,7 +66,7 @@ public class DeleteMachineScopeRequestBuilder {
             .build());
 
         RequestOperation<DeleteMachineScopeRequest, DeleteMachineScopeResponse> operation
-              = new DeleteMachineScope.Sync(sdkConfiguration, options);
+              = new DeleteMachineScope.Sync(sdkConfiguration, options, _headers);
         DeleteMachineScopeRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

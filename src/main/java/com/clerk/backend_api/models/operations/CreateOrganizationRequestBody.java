@@ -42,7 +42,8 @@ public class CreateOrganizationRequestBody {
     private JsonNullable<? extends Map<String, Object>> privateMetadata;
 
     /**
-     * Metadata saved on the organization, read-only from the Frontend API and fully accessible (read/write) from the Backend API
+     * Metadata saved on the organization, read-only from the Frontend API and fully accessible
+     * (read/write) from the Backend API
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("public_metadata")
@@ -65,7 +66,8 @@ public class CreateOrganizationRequestBody {
     private JsonNullable<Long> maxAllowedMemberships;
 
     /**
-     * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g.
+     * `2012-10-20T07:15:20.902Z`).
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("created_at")
@@ -131,7 +133,8 @@ public class CreateOrganizationRequestBody {
     }
 
     /**
-     * Metadata saved on the organization, read-only from the Frontend API and fully accessible (read/write) from the Backend API
+     * Metadata saved on the organization, read-only from the Frontend API and fully accessible
+     * (read/write) from the Backend API
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -158,7 +161,8 @@ public class CreateOrganizationRequestBody {
     }
 
     /**
-     * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g.
+     * `2012-10-20T07:15:20.902Z`).
      */
     @JsonIgnore
     public JsonNullable<String> createdAt() {
@@ -218,7 +222,8 @@ public class CreateOrganizationRequestBody {
     }
 
     /**
-     * Metadata saved on the organization, read-only from the Frontend API and fully accessible (read/write) from the Backend API
+     * Metadata saved on the organization, read-only from the Frontend API and fully accessible
+     * (read/write) from the Backend API
      */
     public CreateOrganizationRequestBody withPublicMetadata(Map<String, Object> publicMetadata) {
         Utils.checkNotNull(publicMetadata, "publicMetadata");
@@ -227,7 +232,8 @@ public class CreateOrganizationRequestBody {
     }
 
     /**
-     * Metadata saved on the organization, read-only from the Frontend API and fully accessible (read/write) from the Backend API
+     * Metadata saved on the organization, read-only from the Frontend API and fully accessible
+     * (read/write) from the Backend API
      */
     public CreateOrganizationRequestBody withPublicMetadata(JsonNullable<? extends Map<String, Object>> publicMetadata) {
         Utils.checkNotNull(publicMetadata, "publicMetadata");
@@ -276,7 +282,8 @@ public class CreateOrganizationRequestBody {
     }
 
     /**
-     * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g.
+     * `2012-10-20T07:15:20.902Z`).
      */
     public CreateOrganizationRequestBody withCreatedAt(String createdAt) {
         Utils.checkNotNull(createdAt, "createdAt");
@@ -285,7 +292,8 @@ public class CreateOrganizationRequestBody {
     }
 
     /**
-     * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g.
+     * `2012-10-20T07:15:20.902Z`).
      */
     public CreateOrganizationRequestBody withCreatedAt(JsonNullable<String> createdAt) {
         Utils.checkNotNull(createdAt, "createdAt");
@@ -405,7 +413,8 @@ public class CreateOrganizationRequestBody {
 
 
         /**
-         * Metadata saved on the organization, read-only from the Frontend API and fully accessible (read/write) from the Backend API
+         * Metadata saved on the organization, read-only from the Frontend API and fully accessible
+         * (read/write) from the Backend API
          */
         public Builder publicMetadata(Map<String, Object> publicMetadata) {
             Utils.checkNotNull(publicMetadata, "publicMetadata");
@@ -414,7 +423,8 @@ public class CreateOrganizationRequestBody {
         }
 
         /**
-         * Metadata saved on the organization, read-only from the Frontend API and fully accessible (read/write) from the Backend API
+         * Metadata saved on the organization, read-only from the Frontend API and fully accessible
+         * (read/write) from the Backend API
          */
         public Builder publicMetadata(JsonNullable<? extends Map<String, Object>> publicMetadata) {
             Utils.checkNotNull(publicMetadata, "publicMetadata");
@@ -466,7 +476,8 @@ public class CreateOrganizationRequestBody {
 
 
         /**
-         * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+         * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g.
+         * `2012-10-20T07:15:20.902Z`).
          */
         public Builder createdAt(String createdAt) {
             Utils.checkNotNull(createdAt, "createdAt");
@@ -475,7 +486,8 @@ public class CreateOrganizationRequestBody {
         }
 
         /**
-         * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+         * A custom date/time denoting _when_ the organization was created, specified in RFC3339 format (e.g.
+         * `2012-10-20T07:15:20.902Z`).
          */
         public Builder createdAt(JsonNullable<String> createdAt) {
             Utils.checkNotNull(createdAt, "createdAt");

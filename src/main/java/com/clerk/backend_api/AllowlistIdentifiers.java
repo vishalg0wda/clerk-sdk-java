@@ -17,6 +17,7 @@ import com.clerk.backend_api.models.operations.ListAllowlistIdentifiersResponse;
 import com.clerk.backend_api.operations.CreateAllowlistIdentifier;
 import com.clerk.backend_api.operations.DeleteAllowlistIdentifier;
 import com.clerk.backend_api.operations.ListAllowlistIdentifiers;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Boolean;
 import java.lang.Exception;
@@ -26,6 +27,7 @@ import java.util.Optional;
 
 
 public class AllowlistIdentifiers {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     AllowlistIdentifiers(SDKConfiguration sdkConfiguration) {
@@ -84,7 +86,7 @@ public class AllowlistIdentifiers {
                 .offset(offset)
                 .build();
         RequestOperation<ListAllowlistIdentifiersRequest, ListAllowlistIdentifiersResponse> operation
-              = new ListAllowlistIdentifiers.Sync(sdkConfiguration, options);
+              = new ListAllowlistIdentifiers.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -123,7 +125,7 @@ public class AllowlistIdentifiers {
      */
     public CreateAllowlistIdentifierResponse create(Optional<? extends CreateAllowlistIdentifierRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateAllowlistIdentifierRequestBody>, CreateAllowlistIdentifierResponse> operation
-              = new CreateAllowlistIdentifier.Sync(sdkConfiguration, options);
+              = new CreateAllowlistIdentifier.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -168,7 +170,7 @@ public class AllowlistIdentifiers {
                 .identifierId(identifierId)
                 .build();
         RequestOperation<DeleteAllowlistIdentifierRequest, DeleteAllowlistIdentifierResponse> operation
-              = new DeleteAllowlistIdentifier.Sync(sdkConfiguration, options);
+              = new DeleteAllowlistIdentifier.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

@@ -44,6 +44,7 @@ import com.clerk.backend_api.operations.ListOrganizations;
 import com.clerk.backend_api.operations.MergeOrganizationMetadata;
 import com.clerk.backend_api.operations.UpdateOrganization;
 import com.clerk.backend_api.operations.UploadOrganizationLogo;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Boolean;
 import java.lang.Exception;
@@ -52,6 +53,7 @@ import java.util.Optional;
 
 
 public class Organizations {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     Organizations(SDKConfiguration sdkConfiguration) {
@@ -103,7 +105,7 @@ public class Organizations {
      */
     public ListOrganizationsResponse list(ListOrganizationsRequest request, Optional<Options> options) throws Exception {
         RequestOperation<ListOrganizationsRequest, ListOrganizationsResponse> operation
-              = new ListOrganizations.Sync(sdkConfiguration, options);
+              = new ListOrganizations.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -112,14 +114,17 @@ public class Organizations {
      * 
      * <p>Creates a new organization with the given name for an instance.
      * You can specify an optional slug for the new organization.
-     * If provided, the organization slug can contain only lowercase alphanumeric characters (letters and digits) and the dash "-".
+     * If provided, the organization slug can contain only lowercase alphanumeric characters (letters and
+     * digits) and the dash "-".
      * Organization slugs must be unique for the instance.
      * You can provide additional metadata for the organization and set any custom attribute you want.
      * Organizations support private and public metadata.
      * Private metadata can only be accessed from the Backend API.
      * Public metadata can be accessed from the Backend API, and are read-only from the Frontend API.
-     * The `created_by` user will see this as their [active organization](https://clerk.com/docs/organizations/overview#active-organization)
-     * the next time they create a session, presuming they don't explicitly set a different organization as active before then.
+     * The `created_by` user will see this as their [active
+     * organization](https://clerk.com/docs/organizations/overview#active-organization)
+     * the next time they create a session, presuming they don't explicitly set a different organization as
+     * active before then.
      * 
      * @return The call builder
      */
@@ -132,14 +137,17 @@ public class Organizations {
      * 
      * <p>Creates a new organization with the given name for an instance.
      * You can specify an optional slug for the new organization.
-     * If provided, the organization slug can contain only lowercase alphanumeric characters (letters and digits) and the dash "-".
+     * If provided, the organization slug can contain only lowercase alphanumeric characters (letters and
+     * digits) and the dash "-".
      * Organization slugs must be unique for the instance.
      * You can provide additional metadata for the organization and set any custom attribute you want.
      * Organizations support private and public metadata.
      * Private metadata can only be accessed from the Backend API.
      * Public metadata can be accessed from the Backend API, and are read-only from the Frontend API.
-     * The `created_by` user will see this as their [active organization](https://clerk.com/docs/organizations/overview#active-organization)
-     * the next time they create a session, presuming they don't explicitly set a different organization as active before then.
+     * The `created_by` user will see this as their [active
+     * organization](https://clerk.com/docs/organizations/overview#active-organization)
+     * the next time they create a session, presuming they don't explicitly set a different organization as
+     * active before then.
      * 
      * @return The response from the API call
      * @throws Exception if the API call fails
@@ -153,14 +161,17 @@ public class Organizations {
      * 
      * <p>Creates a new organization with the given name for an instance.
      * You can specify an optional slug for the new organization.
-     * If provided, the organization slug can contain only lowercase alphanumeric characters (letters and digits) and the dash "-".
+     * If provided, the organization slug can contain only lowercase alphanumeric characters (letters and
+     * digits) and the dash "-".
      * Organization slugs must be unique for the instance.
      * You can provide additional metadata for the organization and set any custom attribute you want.
      * Organizations support private and public metadata.
      * Private metadata can only be accessed from the Backend API.
      * Public metadata can be accessed from the Backend API, and are read-only from the Frontend API.
-     * The `created_by` user will see this as their [active organization](https://clerk.com/docs/organizations/overview#active-organization)
-     * the next time they create a session, presuming they don't explicitly set a different organization as active before then.
+     * The `created_by` user will see this as their [active
+     * organization](https://clerk.com/docs/organizations/overview#active-organization)
+     * the next time they create a session, presuming they don't explicitly set a different organization as
+     * active before then.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -169,7 +180,7 @@ public class Organizations {
      */
     public CreateOrganizationResponse create(Optional<? extends CreateOrganizationRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateOrganizationRequestBody>, CreateOrganizationResponse> operation
-              = new CreateOrganization.Sync(sdkConfiguration, options);
+              = new CreateOrganization.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -221,7 +232,7 @@ public class Organizations {
                 .includeMissingMemberWithElevatedPermissions(includeMissingMemberWithElevatedPermissions)
                 .build();
         RequestOperation<GetOrganizationRequest, GetOrganizationResponse> operation
-              = new GetOrganization.Sync(sdkConfiguration, options);
+              = new GetOrganization.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -271,7 +282,7 @@ public class Organizations {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateOrganizationRequest, UpdateOrganizationResponse> operation
-              = new UpdateOrganization.Sync(sdkConfiguration, options);
+              = new UpdateOrganization.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -322,7 +333,7 @@ public class Organizations {
                 .organizationId(organizationId)
                 .build();
         RequestOperation<DeleteOrganizationRequest, DeleteOrganizationResponse> operation
-              = new DeleteOrganization.Sync(sdkConfiguration, options);
+              = new DeleteOrganization.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -381,7 +392,7 @@ public class Organizations {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<MergeOrganizationMetadataRequest, MergeOrganizationMetadataResponse> operation
-              = new MergeOrganizationMetadata.Sync(sdkConfiguration, options);
+              = new MergeOrganizationMetadata.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -391,7 +402,8 @@ public class Organizations {
      * <p>Set or replace an organization's logo, by uploading an image file.
      * This endpoint uses the `multipart/form-data` request content type and accepts a file of image type.
      * The file size cannot exceed 10MB.
-     * Only the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`, `image/webp`.
+     * Only the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`,
+     * `image/webp`.
      * 
      * @return The call builder
      */
@@ -405,7 +417,8 @@ public class Organizations {
      * <p>Set or replace an organization's logo, by uploading an image file.
      * This endpoint uses the `multipart/form-data` request content type and accepts a file of image type.
      * The file size cannot exceed 10MB.
-     * Only the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`, `image/webp`.
+     * Only the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`,
+     * `image/webp`.
      * 
      * @param organizationId The ID of the organization for which to upload a logo
      * @return The response from the API call
@@ -421,7 +434,8 @@ public class Organizations {
      * <p>Set or replace an organization's logo, by uploading an image file.
      * This endpoint uses the `multipart/form-data` request content type and accepts a file of image type.
      * The file size cannot exceed 10MB.
-     * Only the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`, `image/webp`.
+     * Only the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`,
+     * `image/webp`.
      * 
      * @param organizationId The ID of the organization for which to upload a logo
      * @param requestBody 
@@ -439,7 +453,7 @@ public class Organizations {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UploadOrganizationLogoRequest, UploadOrganizationLogoResponse> operation
-              = new UploadOrganizationLogo.Sync(sdkConfiguration, options);
+              = new UploadOrganizationLogo.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -484,7 +498,7 @@ public class Organizations {
                 .organizationId(organizationId)
                 .build();
         RequestOperation<DeleteOrganizationLogoRequest, DeleteOrganizationLogoResponse> operation
-              = new DeleteOrganizationLogo.Sync(sdkConfiguration, options);
+              = new DeleteOrganizationLogo.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -493,7 +507,8 @@ public class Organizations {
      * 
      * <p>Retrieves the billing subscription for the specified organization.
      * This includes subscription details, active plans, billing information, and payment status.
-     * The subscription contains subscription items which represent the individual plans the organization is subscribed to.
+     * The subscription contains subscription items which represent the individual plans the organization
+     * is subscribed to.
      * 
      * @return The call builder
      */
@@ -506,7 +521,8 @@ public class Organizations {
      * 
      * <p>Retrieves the billing subscription for the specified organization.
      * This includes subscription details, active plans, billing information, and payment status.
-     * The subscription contains subscription items which represent the individual plans the organization is subscribed to.
+     * The subscription contains subscription items which represent the individual plans the organization
+     * is subscribed to.
      * 
      * @param organizationId The ID of the organization whose subscription to retrieve
      * @return The response from the API call
@@ -521,7 +537,8 @@ public class Organizations {
      * 
      * <p>Retrieves the billing subscription for the specified organization.
      * This includes subscription details, active plans, billing information, and payment status.
-     * The subscription contains subscription items which represent the individual plans the organization is subscribed to.
+     * The subscription contains subscription items which represent the individual plans the organization
+     * is subscribed to.
      * 
      * @param organizationId The ID of the organization whose subscription to retrieve
      * @param options additional options
@@ -535,7 +552,7 @@ public class Organizations {
                 .organizationId(organizationId)
                 .build();
         RequestOperation<GetOrganizationBillingSubscriptionRequest, GetOrganizationBillingSubscriptionResponse> operation
-              = new GetOrganizationBillingSubscription.Sync(sdkConfiguration, options);
+              = new GetOrganizationBillingSubscription.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

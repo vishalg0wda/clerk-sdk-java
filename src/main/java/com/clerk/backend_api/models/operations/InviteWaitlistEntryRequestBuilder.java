@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.InviteWaitlistEntry;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -20,6 +21,7 @@ public class InviteWaitlistEntryRequestBuilder {
     private Optional<? extends InviteWaitlistEntryRequestBody> requestBody = Optional.empty();
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public InviteWaitlistEntryRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -70,7 +72,7 @@ public class InviteWaitlistEntryRequestBuilder {
             .build());
 
         RequestOperation<InviteWaitlistEntryRequest, InviteWaitlistEntryResponse> operation
-              = new InviteWaitlistEntry.Sync(sdkConfiguration, options);
+              = new InviteWaitlistEntry.Sync(sdkConfiguration, options, _headers);
         InviteWaitlistEntryRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

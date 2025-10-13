@@ -123,6 +123,7 @@ import com.clerk.backend_api.operations.UsersGetOrganizationMemberships;
 import com.clerk.backend_api.operations.UsersUnban;
 import com.clerk.backend_api.operations.VerifyPassword;
 import com.clerk.backend_api.operations.VerifyTOTP;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.Long;
@@ -131,6 +132,7 @@ import java.util.Optional;
 
 
 public class Users {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     Users(SDKConfiguration sdkConfiguration) {
@@ -176,7 +178,7 @@ public class Users {
      */
     public GetUserListResponse list(GetUserListRequest request, Optional<Options> options) throws Exception {
         RequestOperation<GetUserListRequest, GetUserListResponse> operation
-              = new GetUserList.Sync(sdkConfiguration, options);
+              = new GetUserList.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -187,9 +189,11 @@ public class Users {
      * 
      * <p>Any email address and phone number created using this method will be marked as verified.
      * 
-     * <p>Note: If you are performing a migration, check out our guide on [zero downtime migrations](https://clerk.com/docs/deployments/migrate-overview).
+     * <p>Note: If you are performing a migration, check out our guide on [zero downtime
+     * migrations](https://clerk.com/docs/deployments/migrate-overview).
      * 
-     * <p>The following rate limit rules apply to this endpoint: 1000 requests per 10 seconds for production instances and 100 requests per 10 seconds for development instances
+     * <p>The following rate limit rules apply to this endpoint: 1000 requests per 10 seconds for production
+     * instances and 100 requests per 10 seconds for development instances
      * 
      * @return The call builder
      */
@@ -204,9 +208,11 @@ public class Users {
      * 
      * <p>Any email address and phone number created using this method will be marked as verified.
      * 
-     * <p>Note: If you are performing a migration, check out our guide on [zero downtime migrations](https://clerk.com/docs/deployments/migrate-overview).
+     * <p>Note: If you are performing a migration, check out our guide on [zero downtime
+     * migrations](https://clerk.com/docs/deployments/migrate-overview).
      * 
-     * <p>The following rate limit rules apply to this endpoint: 1000 requests per 10 seconds for production instances and 100 requests per 10 seconds for development instances
+     * <p>The following rate limit rules apply to this endpoint: 1000 requests per 10 seconds for production
+     * instances and 100 requests per 10 seconds for development instances
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -223,9 +229,11 @@ public class Users {
      * 
      * <p>Any email address and phone number created using this method will be marked as verified.
      * 
-     * <p>Note: If you are performing a migration, check out our guide on [zero downtime migrations](https://clerk.com/docs/deployments/migrate-overview).
+     * <p>Note: If you are performing a migration, check out our guide on [zero downtime
+     * migrations](https://clerk.com/docs/deployments/migrate-overview).
      * 
-     * <p>The following rate limit rules apply to this endpoint: 1000 requests per 10 seconds for production instances and 100 requests per 10 seconds for development instances
+     * <p>The following rate limit rules apply to this endpoint: 1000 requests per 10 seconds for production
+     * instances and 100 requests per 10 seconds for development instances
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -234,7 +242,7 @@ public class Users {
      */
     public CreateUserResponse create(CreateUserRequestBody request, Optional<Options> options) throws Exception {
         RequestOperation<CreateUserRequestBody, CreateUserResponse> operation
-              = new CreateUser.Sync(sdkConfiguration, options);
+              = new CreateUser.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -274,7 +282,7 @@ public class Users {
      */
     public GetUsersCountResponse count(GetUsersCountRequest request, Optional<Options> options) throws Exception {
         RequestOperation<GetUsersCountRequest, GetUsersCountResponse> operation
-              = new GetUsersCount.Sync(sdkConfiguration, options);
+              = new GetUsersCount.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -319,7 +327,7 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<GetUserRequest, GetUserResponse> operation
-              = new GetUser.Sync(sdkConfiguration, options);
+              = new GetUser.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -328,16 +336,21 @@ public class Users {
      * 
      * <p>Update a user's attributes.
      * 
-     * <p>You can set the user's primary contact identifiers (email address and phone numbers) by updating the `primary_email_address_id` and `primary_phone_number_id` attributes respectively.
+     * <p>You can set the user's primary contact identifiers (email address and phone numbers) by updating the
+     * `primary_email_address_id` and `primary_phone_number_id` attributes respectively.
      * Both IDs should correspond to verified identifications that belong to the user.
      * 
      * <p>You can remove a user's username by setting the username attribute to null or the blank string "".
      * This is a destructive action; the identification will be deleted forever.
-     * Usernames can be removed only if they are optional in your instance settings and there's at least one other identifier which can be used for authentication.
+     * Usernames can be removed only if they are optional in your instance settings and there's at least
+     * one other identifier which can be used for authentication.
      * 
-     * <p>This endpoint allows changing a user's password. When passing the `password` parameter directly you have two further options.
-     * You can ignore the password policy checks for your instance by setting the `skip_password_checks` parameter to `true`.
-     * You can also choose to sign the user out of all their active sessions on any device once the password is updated. Just set `sign_out_of_other_sessions` to `true`.
+     * <p>This endpoint allows changing a user's password. When passing the `password` parameter directly you
+     * have two further options.
+     * You can ignore the password policy checks for your instance by setting the `skip_password_checks`
+     * parameter to `true`.
+     * You can also choose to sign the user out of all their active sessions on any device once the
+     * password is updated. Just set `sign_out_of_other_sessions` to `true`.
      * 
      * @return The call builder
      */
@@ -350,16 +363,21 @@ public class Users {
      * 
      * <p>Update a user's attributes.
      * 
-     * <p>You can set the user's primary contact identifiers (email address and phone numbers) by updating the `primary_email_address_id` and `primary_phone_number_id` attributes respectively.
+     * <p>You can set the user's primary contact identifiers (email address and phone numbers) by updating the
+     * `primary_email_address_id` and `primary_phone_number_id` attributes respectively.
      * Both IDs should correspond to verified identifications that belong to the user.
      * 
      * <p>You can remove a user's username by setting the username attribute to null or the blank string "".
      * This is a destructive action; the identification will be deleted forever.
-     * Usernames can be removed only if they are optional in your instance settings and there's at least one other identifier which can be used for authentication.
+     * Usernames can be removed only if they are optional in your instance settings and there's at least
+     * one other identifier which can be used for authentication.
      * 
-     * <p>This endpoint allows changing a user's password. When passing the `password` parameter directly you have two further options.
-     * You can ignore the password policy checks for your instance by setting the `skip_password_checks` parameter to `true`.
-     * You can also choose to sign the user out of all their active sessions on any device once the password is updated. Just set `sign_out_of_other_sessions` to `true`.
+     * <p>This endpoint allows changing a user's password. When passing the `password` parameter directly you
+     * have two further options.
+     * You can ignore the password policy checks for your instance by setting the `skip_password_checks`
+     * parameter to `true`.
+     * You can also choose to sign the user out of all their active sessions on any device once the
+     * password is updated. Just set `sign_out_of_other_sessions` to `true`.
      * 
      * @param userId The ID of the user to update
      * @param requestBody 
@@ -375,16 +393,21 @@ public class Users {
      * 
      * <p>Update a user's attributes.
      * 
-     * <p>You can set the user's primary contact identifiers (email address and phone numbers) by updating the `primary_email_address_id` and `primary_phone_number_id` attributes respectively.
+     * <p>You can set the user's primary contact identifiers (email address and phone numbers) by updating the
+     * `primary_email_address_id` and `primary_phone_number_id` attributes respectively.
      * Both IDs should correspond to verified identifications that belong to the user.
      * 
      * <p>You can remove a user's username by setting the username attribute to null or the blank string "".
      * This is a destructive action; the identification will be deleted forever.
-     * Usernames can be removed only if they are optional in your instance settings and there's at least one other identifier which can be used for authentication.
+     * Usernames can be removed only if they are optional in your instance settings and there's at least
+     * one other identifier which can be used for authentication.
      * 
-     * <p>This endpoint allows changing a user's password. When passing the `password` parameter directly you have two further options.
-     * You can ignore the password policy checks for your instance by setting the `skip_password_checks` parameter to `true`.
-     * You can also choose to sign the user out of all their active sessions on any device once the password is updated. Just set `sign_out_of_other_sessions` to `true`.
+     * <p>This endpoint allows changing a user's password. When passing the `password` parameter directly you
+     * have two further options.
+     * You can ignore the password policy checks for your instance by setting the `skip_password_checks`
+     * parameter to `true`.
+     * You can also choose to sign the user out of all their active sessions on any device once the
+     * password is updated. Just set `sign_out_of_other_sessions` to `true`.
      * 
      * @param userId The ID of the user to update
      * @param requestBody 
@@ -402,7 +425,7 @@ public class Users {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateUserRequest, UpdateUserResponse> operation
-              = new UpdateUser.Sync(sdkConfiguration, options);
+              = new UpdateUser.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -447,14 +470,15 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<DeleteUserRequest, DeleteUserResponse> operation
-              = new DeleteUser.Sync(sdkConfiguration, options);
+              = new DeleteUser.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * Ban a user
      * 
-     * <p>Marks the given user as banned, which means that all their sessions are revoked and they are not allowed to sign in again.
+     * <p>Marks the given user as banned, which means that all their sessions are revoked and they are not
+     * allowed to sign in again.
      * 
      * @return The call builder
      */
@@ -465,7 +489,8 @@ public class Users {
     /**
      * Ban a user
      * 
-     * <p>Marks the given user as banned, which means that all their sessions are revoked and they are not allowed to sign in again.
+     * <p>Marks the given user as banned, which means that all their sessions are revoked and they are not
+     * allowed to sign in again.
      * 
      * @param userId The ID of the user to ban
      * @return The response from the API call
@@ -478,7 +503,8 @@ public class Users {
     /**
      * Ban a user
      * 
-     * <p>Marks the given user as banned, which means that all their sessions are revoked and they are not allowed to sign in again.
+     * <p>Marks the given user as banned, which means that all their sessions are revoked and they are not
+     * allowed to sign in again.
      * 
      * @param userId The ID of the user to ban
      * @param options additional options
@@ -492,7 +518,7 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<BanUserRequest, BanUserResponse> operation
-              = new BanUser.Sync(sdkConfiguration, options);
+              = new BanUser.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -537,14 +563,15 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<UnbanUserRequest, UnbanUserResponse> operation
-              = new UnbanUser.Sync(sdkConfiguration, options);
+              = new UnbanUser.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * Ban multiple users
      * 
-     * <p>Marks multiple users as banned, which means that all their sessions are revoked and they are not allowed to sign in again.
+     * <p>Marks multiple users as banned, which means that all their sessions are revoked and they are not
+     * allowed to sign in again.
      * 
      * @return The call builder
      */
@@ -555,7 +582,8 @@ public class Users {
     /**
      * Ban multiple users
      * 
-     * <p>Marks multiple users as banned, which means that all their sessions are revoked and they are not allowed to sign in again.
+     * <p>Marks multiple users as banned, which means that all their sessions are revoked and they are not
+     * allowed to sign in again.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -568,7 +596,8 @@ public class Users {
     /**
      * Ban multiple users
      * 
-     * <p>Marks multiple users as banned, which means that all their sessions are revoked and they are not allowed to sign in again.
+     * <p>Marks multiple users as banned, which means that all their sessions are revoked and they are not
+     * allowed to sign in again.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -577,7 +606,7 @@ public class Users {
      */
     public UsersBanResponse bulkBan(UsersBanRequestBody request, Optional<Options> options) throws Exception {
         RequestOperation<UsersBanRequestBody, UsersBanResponse> operation
-              = new UsersBan.Sync(sdkConfiguration, options);
+              = new UsersBan.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -617,14 +646,15 @@ public class Users {
      */
     public UsersUnbanResponse bulkUnban(UsersUnbanRequestBody request, Optional<Options> options) throws Exception {
         RequestOperation<UsersUnbanRequestBody, UsersUnbanResponse> operation
-              = new UsersUnban.Sync(sdkConfiguration, options);
+              = new UsersUnban.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * Lock a user
      * 
-     * <p>Marks the given user as locked, which means they are not allowed to sign in again until the lock expires.
+     * <p>Marks the given user as locked, which means they are not allowed to sign in again until the lock
+     * expires.
      * Lock duration can be configured in the instance's restrictions settings.
      * 
      * @return The call builder
@@ -636,7 +666,8 @@ public class Users {
     /**
      * Lock a user
      * 
-     * <p>Marks the given user as locked, which means they are not allowed to sign in again until the lock expires.
+     * <p>Marks the given user as locked, which means they are not allowed to sign in again until the lock
+     * expires.
      * Lock duration can be configured in the instance's restrictions settings.
      * 
      * @param userId The ID of the user to lock
@@ -650,7 +681,8 @@ public class Users {
     /**
      * Lock a user
      * 
-     * <p>Marks the given user as locked, which means they are not allowed to sign in again until the lock expires.
+     * <p>Marks the given user as locked, which means they are not allowed to sign in again until the lock
+     * expires.
      * Lock duration can be configured in the instance's restrictions settings.
      * 
      * @param userId The ID of the user to lock
@@ -665,7 +697,7 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<LockUserRequest, LockUserResponse> operation
-              = new LockUser.Sync(sdkConfiguration, options);
+              = new LockUser.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -710,7 +742,7 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<UnlockUserRequest, UnlockUserResponse> operation
-              = new UnlockUser.Sync(sdkConfiguration, options);
+              = new UnlockUser.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -760,7 +792,7 @@ public class Users {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<SetUserProfileImageRequest, SetUserProfileImageResponse> operation
-              = new SetUserProfileImage.Sync(sdkConfiguration, options);
+              = new SetUserProfileImage.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -805,7 +837,7 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<DeleteUserProfileImageRequest, DeleteUserProfileImageResponse> operation
-              = new DeleteUserProfileImage.Sync(sdkConfiguration, options);
+              = new DeleteUserProfileImage.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -875,7 +907,7 @@ public class Users {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateUserMetadataRequest, UpdateUserMetadataResponse> operation
-              = new UpdateUserMetadata.Sync(sdkConfiguration, options);
+              = new UpdateUserMetadata.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -884,7 +916,8 @@ public class Users {
      * 
      * <p>Retrieves the billing subscription for the specified user.
      * This includes subscription details, active plans, billing information, and payment status.
-     * The subscription contains subscription items which represent the individual plans the user is subscribed to.
+     * The subscription contains subscription items which represent the individual plans the user is
+     * subscribed to.
      * 
      * @return The call builder
      */
@@ -897,7 +930,8 @@ public class Users {
      * 
      * <p>Retrieves the billing subscription for the specified user.
      * This includes subscription details, active plans, billing information, and payment status.
-     * The subscription contains subscription items which represent the individual plans the user is subscribed to.
+     * The subscription contains subscription items which represent the individual plans the user is
+     * subscribed to.
      * 
      * @param userId The ID of the user whose subscription to retrieve
      * @return The response from the API call
@@ -912,7 +946,8 @@ public class Users {
      * 
      * <p>Retrieves the billing subscription for the specified user.
      * This includes subscription details, active plans, billing information, and payment status.
-     * The subscription contains subscription items which represent the individual plans the user is subscribed to.
+     * The subscription contains subscription items which represent the individual plans the user is
+     * subscribed to.
      * 
      * @param userId The ID of the user whose subscription to retrieve
      * @param options additional options
@@ -926,15 +961,17 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<GetUserBillingSubscriptionRequest, GetUserBillingSubscriptionResponse> operation
-              = new GetUserBillingSubscription.Sync(sdkConfiguration, options);
+              = new GetUserBillingSubscription.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * Retrieve the OAuth access token of a user
      * 
-     * <p>Fetch the corresponding OAuth access token for a user that has previously authenticated with a particular OAuth provider.
-     * For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access token will be refreshed transparently the new one will be returned.
+     * <p>Fetch the corresponding OAuth access token for a user that has previously authenticated with a
+     * particular OAuth provider.
+     * For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access
+     * token will be refreshed transparently the new one will be returned.
      * 
      * @return The call builder
      */
@@ -945,8 +982,10 @@ public class Users {
     /**
      * Retrieve the OAuth access token of a user
      * 
-     * <p>Fetch the corresponding OAuth access token for a user that has previously authenticated with a particular OAuth provider.
-     * For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access token will be refreshed transparently the new one will be returned.
+     * <p>Fetch the corresponding OAuth access token for a user that has previously authenticated with a
+     * particular OAuth provider.
+     * For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access
+     * token will be refreshed transparently the new one will be returned.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -959,8 +998,10 @@ public class Users {
     /**
      * Retrieve the OAuth access token of a user
      * 
-     * <p>Fetch the corresponding OAuth access token for a user that has previously authenticated with a particular OAuth provider.
-     * For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access token will be refreshed transparently the new one will be returned.
+     * <p>Fetch the corresponding OAuth access token for a user that has previously authenticated with a
+     * particular OAuth provider.
+     * For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access
+     * token will be refreshed transparently the new one will be returned.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -969,7 +1010,7 @@ public class Users {
      */
     public GetOAuthAccessTokenResponse getOAuthAccessToken(GetOAuthAccessTokenRequest request, Optional<Options> options) throws Exception {
         RequestOperation<GetOAuthAccessTokenRequest, GetOAuthAccessTokenResponse> operation
-              = new GetOAuthAccessToken.Sync(sdkConfiguration, options);
+              = new GetOAuthAccessToken.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -1024,7 +1065,7 @@ public class Users {
                 .offset(offset)
                 .build();
         RequestOperation<UsersGetOrganizationMembershipsRequest, UsersGetOrganizationMembershipsResponse> operation
-              = new UsersGetOrganizationMemberships.Sync(sdkConfiguration, options);
+              = new UsersGetOrganizationMemberships.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -1082,7 +1123,7 @@ public class Users {
                 .status(status)
                 .build();
         RequestOperation<UsersGetOrganizationInvitationsRequest, UsersGetOrganizationInvitationsResponse> operation
-              = new UsersGetOrganizationInvitations.Sync(sdkConfiguration, options);
+              = new UsersGetOrganizationInvitations.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -1134,7 +1175,7 @@ public class Users {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<VerifyPasswordRequest, VerifyPasswordResponse> operation
-              = new VerifyPassword.Sync(sdkConfiguration, options);
+              = new VerifyPassword.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -1192,14 +1233,15 @@ public class Users {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<VerifyTOTPRequest, VerifyTOTPResponse> operation
-              = new VerifyTOTP.Sync(sdkConfiguration, options);
+              = new VerifyTOTP.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * Disable a user's MFA methods
      * 
-     * <p>Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at once.
+     * <p>Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at
+     * once.
      * 
      * @return The call builder
      */
@@ -1210,7 +1252,8 @@ public class Users {
     /**
      * Disable a user's MFA methods
      * 
-     * <p>Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at once.
+     * <p>Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at
+     * once.
      * 
      * @param userId The ID of the user whose MFA methods are to be disabled
      * @return The response from the API call
@@ -1223,7 +1266,8 @@ public class Users {
     /**
      * Disable a user's MFA methods
      * 
-     * <p>Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at once.
+     * <p>Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at
+     * once.
      * 
      * @param userId The ID of the user whose MFA methods are to be disabled
      * @param options additional options
@@ -1237,7 +1281,7 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<DisableMFARequest, DisableMFAResponse> operation
-              = new DisableMFA.Sync(sdkConfiguration, options);
+              = new DisableMFA.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -1282,7 +1326,7 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<DeleteBackupCodeRequest, DeleteBackupCodeResponse> operation
-              = new DeleteBackupCode.Sync(sdkConfiguration, options);
+              = new DeleteBackupCode.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -1332,7 +1376,7 @@ public class Users {
                 .passkeyIdentificationId(passkeyIdentificationId)
                 .build();
         RequestOperation<UserPasskeyDeleteRequest, UserPasskeyDeleteResponse> operation
-              = new UserPasskeyDelete.Sync(sdkConfiguration, options);
+              = new UserPasskeyDelete.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -1382,7 +1426,7 @@ public class Users {
                 .web3WalletIdentificationId(web3WalletIdentificationId)
                 .build();
         RequestOperation<UserWeb3WalletDeleteRequest, UserWeb3WalletDeleteResponse> operation
-              = new UserWeb3WalletDelete.Sync(sdkConfiguration, options);
+              = new UserWeb3WalletDelete.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -1427,7 +1471,7 @@ public class Users {
                 .userId(userId)
                 .build();
         RequestOperation<DeleteTOTPRequest, DeleteTOTPResponse> operation
-              = new DeleteTOTP.Sync(sdkConfiguration, options);
+              = new DeleteTOTP.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -1477,7 +1521,7 @@ public class Users {
                 .externalAccountId(externalAccountId)
                 .build();
         RequestOperation<DeleteExternalAccountRequest, DeleteExternalAccountResponse> operation
-              = new DeleteExternalAccount.Sync(sdkConfiguration, options);
+              = new DeleteExternalAccount.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -1533,7 +1577,7 @@ public class Users {
                 .offset(offset)
                 .build();
         RequestOperation<InstanceGetOrganizationMembershipsRequest, InstanceGetOrganizationMembershipsResponse> operation
-              = new InstanceGetOrganizationMemberships.Sync(sdkConfiguration, options);
+              = new InstanceGetOrganizationMemberships.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

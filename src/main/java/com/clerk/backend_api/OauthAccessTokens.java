@@ -9,12 +9,14 @@ import com.clerk.backend_api.models.operations.VerifyOAuthAccessTokenRequestBody
 import com.clerk.backend_api.models.operations.VerifyOAuthAccessTokenRequestBuilder;
 import com.clerk.backend_api.models.operations.VerifyOAuthAccessTokenResponse;
 import com.clerk.backend_api.operations.VerifyOAuthAccessToken;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.util.Optional;
 
 
 public class OauthAccessTokens {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     OauthAccessTokens(SDKConfiguration sdkConfiguration) {
@@ -51,7 +53,7 @@ public class OauthAccessTokens {
      */
     public VerifyOAuthAccessTokenResponse verify(VerifyOAuthAccessTokenRequestBody request, Optional<Options> options) throws Exception {
         RequestOperation<VerifyOAuthAccessTokenRequestBody, VerifyOAuthAccessTokenResponse> operation
-              = new VerifyOAuthAccessToken.Sync(sdkConfiguration, options);
+              = new VerifyOAuthAccessToken.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

@@ -14,6 +14,7 @@ import com.clerk.backend_api.models.operations.UpdateSignUpRequestBuilder;
 import com.clerk.backend_api.models.operations.UpdateSignUpResponse;
 import com.clerk.backend_api.operations.GetSignUp;
 import com.clerk.backend_api.operations.UpdateSignUp;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.String;
@@ -21,6 +22,7 @@ import java.util.Optional;
 
 
 public class SignUps {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     SignUps(SDKConfiguration sdkConfiguration) {
@@ -68,7 +70,7 @@ public class SignUps {
                 .id(id)
                 .build();
         RequestOperation<GetSignUpRequest, GetSignUpResponse> operation
-              = new GetSignUp.Sync(sdkConfiguration, options);
+              = new GetSignUp.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -117,7 +119,7 @@ public class SignUps {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateSignUpRequest, UpdateSignUpResponse> operation
-              = new UpdateSignUp.Sync(sdkConfiguration, options);
+              = new UpdateSignUp.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

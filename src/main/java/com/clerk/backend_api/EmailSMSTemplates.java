@@ -26,6 +26,7 @@ import com.clerk.backend_api.operations.GetTemplate;
 import com.clerk.backend_api.operations.GetTemplateList;
 import com.clerk.backend_api.operations.RevertTemplate;
 import com.clerk.backend_api.operations.ToggleTemplateDelivery;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Boolean;
 import java.lang.Deprecated;
@@ -36,6 +37,7 @@ import java.util.Optional;
 
 
 public class EmailSMSTemplates {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     EmailSMSTemplates(SDKConfiguration sdkConfiguration) {
@@ -107,7 +109,7 @@ public class EmailSMSTemplates {
                 .offset(offset)
                 .build();
         RequestOperation<GetTemplateListRequest, GetTemplateListResponse> operation
-              = new GetTemplateList.Sync(sdkConfiguration, options);
+              = new GetTemplateList.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -163,7 +165,7 @@ public class EmailSMSTemplates {
                 .slug(slug)
                 .build();
         RequestOperation<GetTemplateRequest, GetTemplateResponse> operation
-              = new GetTemplate.Sync(sdkConfiguration, options);
+              = new GetTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -219,7 +221,7 @@ public class EmailSMSTemplates {
                 .slug(slug)
                 .build();
         RequestOperation<RevertTemplateRequest, RevertTemplateResponse> operation
-              = new RevertTemplate.Sync(sdkConfiguration, options);
+              = new RevertTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -228,7 +230,8 @@ public class EmailSMSTemplates {
      * 
      * <p>Toggles the delivery by Clerk for a template of a given type and slug.
      * If disabled, Clerk will not deliver the resulting email or SMS.
-     * The app developer will need to listen to the `email.created` or `sms.created` webhooks in order to handle delivery themselves.
+     * The app developer will need to listen to the `email.created` or `sms.created` webhooks in order to
+     * handle delivery themselves.
      * 
      * @return The call builder
      * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -243,7 +246,8 @@ public class EmailSMSTemplates {
      * 
      * <p>Toggles the delivery by Clerk for a template of a given type and slug.
      * If disabled, Clerk will not deliver the resulting email or SMS.
-     * The app developer will need to listen to the `email.created` or `sms.created` webhooks in order to handle delivery themselves.
+     * The app developer will need to listen to the `email.created` or `sms.created` webhooks in order to
+     * handle delivery themselves.
      * 
      * @param templateType The type of template to toggle delivery for
      * @param slug The slug of the template for which to toggle delivery
@@ -262,7 +266,8 @@ public class EmailSMSTemplates {
      * 
      * <p>Toggles the delivery by Clerk for a template of a given type and slug.
      * If disabled, Clerk will not deliver the resulting email or SMS.
-     * The app developer will need to listen to the `email.created` or `sms.created` webhooks in order to handle delivery themselves.
+     * The app developer will need to listen to the `email.created` or `sms.created` webhooks in order to
+     * handle delivery themselves.
      * 
      * @param templateType The type of template to toggle delivery for
      * @param slug The slug of the template for which to toggle delivery
@@ -284,7 +289,7 @@ public class EmailSMSTemplates {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<ToggleTemplateDeliveryRequest, ToggleTemplateDeliveryResponse> operation
-              = new ToggleTemplateDelivery.Sync(sdkConfiguration, options);
+              = new ToggleTemplateDelivery.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

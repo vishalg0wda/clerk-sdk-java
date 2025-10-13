@@ -27,6 +27,7 @@ import com.clerk.backend_api.operations.DeleteOrganizationDomain;
 import com.clerk.backend_api.operations.ListAllOrganizationDomains;
 import com.clerk.backend_api.operations.ListOrganizationDomains;
 import com.clerk.backend_api.operations.UpdateOrganizationDomain;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.String;
@@ -34,6 +35,7 @@ import java.util.Optional;
 
 
 public class OrganizationDomains {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     OrganizationDomains(SDKConfiguration sdkConfiguration) {
@@ -43,7 +45,8 @@ public class OrganizationDomains {
     /**
      * Create a new organization domain.
      * 
-     * <p>Creates a new organization domain. By default the domain is verified, but can be optionally set to unverified.
+     * <p>Creates a new organization domain. By default the domain is verified, but can be optionally set to
+     * unverified.
      * 
      * @return The call builder
      */
@@ -54,7 +57,8 @@ public class OrganizationDomains {
     /**
      * Create a new organization domain.
      * 
-     * <p>Creates a new organization domain. By default the domain is verified, but can be optionally set to unverified.
+     * <p>Creates a new organization domain. By default the domain is verified, but can be optionally set to
+     * unverified.
      * 
      * @param organizationId The ID of the organization where the new domain will be created.
      * @param requestBody 
@@ -68,7 +72,8 @@ public class OrganizationDomains {
     /**
      * Create a new organization domain.
      * 
-     * <p>Creates a new organization domain. By default the domain is verified, but can be optionally set to unverified.
+     * <p>Creates a new organization domain. By default the domain is verified, but can be optionally set to
+     * unverified.
      * 
      * @param organizationId The ID of the organization where the new domain will be created.
      * @param requestBody 
@@ -86,7 +91,7 @@ public class OrganizationDomains {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<CreateOrganizationDomainRequest, CreateOrganizationDomainResponse> operation
-              = new CreateOrganizationDomain.Sync(sdkConfiguration, options);
+              = new CreateOrganizationDomain.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -126,7 +131,7 @@ public class OrganizationDomains {
      */
     public ListOrganizationDomainsResponse list(ListOrganizationDomainsRequest request, Optional<Options> options) throws Exception {
         RequestOperation<ListOrganizationDomainsRequest, ListOrganizationDomainsResponse> operation
-              = new ListOrganizationDomains.Sync(sdkConfiguration, options);
+              = new ListOrganizationDomains.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -182,7 +187,7 @@ public class OrganizationDomains {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateOrganizationDomainRequest, UpdateOrganizationDomainResponse> operation
-              = new UpdateOrganizationDomain.Sync(sdkConfiguration, options);
+              = new UpdateOrganizationDomain.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -232,7 +237,7 @@ public class OrganizationDomains {
                 .domainId(domainId)
                 .build();
         RequestOperation<DeleteOrganizationDomainRequest, DeleteOrganizationDomainResponse> operation
-              = new DeleteOrganizationDomain.Sync(sdkConfiguration, options);
+              = new DeleteOrganizationDomain.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -287,7 +292,7 @@ public class OrganizationDomains {
      */
     public ListAllOrganizationDomainsResponse listAll(ListAllOrganizationDomainsRequest request, Optional<Options> options) throws Exception {
         RequestOperation<ListAllOrganizationDomainsRequest, ListAllOrganizationDomainsResponse> operation
-              = new ListAllOrganizationDomains.Sync(sdkConfiguration, options);
+              = new ListAllOrganizationDomains.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

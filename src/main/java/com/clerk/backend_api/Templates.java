@@ -10,6 +10,7 @@ import com.clerk.backend_api.models.operations.PreviewTemplateRequestBody;
 import com.clerk.backend_api.models.operations.PreviewTemplateRequestBuilder;
 import com.clerk.backend_api.models.operations.PreviewTemplateResponse;
 import com.clerk.backend_api.operations.PreviewTemplate;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Deprecated;
 import java.lang.Exception;
@@ -18,6 +19,7 @@ import java.util.Optional;
 
 
 public class Templates {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     Templates(SDKConfiguration sdkConfiguration) {
@@ -79,7 +81,7 @@ public class Templates {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<PreviewTemplateRequest, PreviewTemplateResponse> operation
-              = new PreviewTemplate.Sync(sdkConfiguration, options);
+              = new PreviewTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

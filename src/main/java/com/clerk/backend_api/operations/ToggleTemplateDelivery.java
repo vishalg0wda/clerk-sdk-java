@@ -16,6 +16,7 @@ import com.clerk.backend_api.models.operations.ToggleTemplateDeliveryResponse;
 import com.clerk.backend_api.utils.BackoffStrategy;
 import com.clerk.backend_api.utils.HTTPClient;
 import com.clerk.backend_api.utils.HTTPRequest;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Hook.AfterErrorContextImpl;
 import com.clerk.backend_api.utils.Hook.AfterSuccessContextImpl;
 import com.clerk.backend_api.utils.Hook.BeforeRequestContextImpl;
@@ -37,7 +38,6 @@ import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
 
-
 public class ToggleTemplateDelivery {
 
     static abstract class Base {
@@ -47,9 +47,13 @@ public class ToggleTemplateDelivery {
         final List<String> retryStatusCodes;
         final RetryConfig retryConfig;
         final HTTPClient client;
+        final Headers _headers;
 
-        public Base(SDKConfiguration sdkConfiguration, Optional<Options> options) {
+        public Base(
+                SDKConfiguration sdkConfiguration, Optional<Options> options,
+                Headers _headers) {
             this.sdkConfiguration = sdkConfiguration;
+            this._headers =_headers;
             this.baseUrl = this.sdkConfiguration.serverUrl();
             this.securitySource = this.sdkConfiguration.securitySource();
             options
@@ -78,7 +82,7 @@ public class ToggleTemplateDelivery {
                     this.sdkConfiguration,
                     this.baseUrl,
                     "ToggleTemplateDelivery",
-                    java.util.Optional.of(java.util.List.of()),
+                    java.util.Optional.empty(),
                     securitySource());
         }
 
@@ -87,7 +91,7 @@ public class ToggleTemplateDelivery {
                     this.sdkConfiguration,
                     this.baseUrl,
                     "ToggleTemplateDelivery",
-                    java.util.Optional.of(java.util.List.of()),
+                    java.util.Optional.empty(),
                     securitySource());
         }
 
@@ -96,13 +100,12 @@ public class ToggleTemplateDelivery {
                     this.sdkConfiguration,
                     this.baseUrl,
                     "ToggleTemplateDelivery",
-                    java.util.Optional.of(java.util.List.of()),
+                    java.util.Optional.empty(),
                     securitySource());
         }
-
-        HttpRequest buildRequest(ToggleTemplateDeliveryRequest request) throws Exception {
+        <T, U>HttpRequest buildRequest(T request, Class<T> klass, TypeReference<U> typeReference) throws Exception {
             String url = Utils.generateURL(
-                    ToggleTemplateDeliveryRequest.class,
+                    klass,
                     this.baseUrl,
                     "/templates/{template_type}/{slug}/toggle_delivery",
                     request, null);
@@ -110,8 +113,7 @@ public class ToggleTemplateDelivery {
             Object convertedRequest = Utils.convertToShape(
                     request,
                     JsonShape.DEFAULT,
-                    new TypeReference<Object>() {
-                    });
+                    typeReference);
             SerializedBody serializedRequestBody = Utils.serializeRequestBody(
                     convertedRequest,
                     "requestBody",
@@ -120,6 +122,7 @@ public class ToggleTemplateDelivery {
             req.setBody(Optional.ofNullable(serializedRequestBody));
             req.addHeader("Accept", "application/json")
                     .addHeader("user-agent", SDKConfiguration.USER_AGENT);
+            _headers.forEach((k, list) -> list.forEach(v -> req.addHeader(k, v)));
             Utils.configureSecurity(req, this.sdkConfiguration.securitySource().getSecurity());
 
             return req.build();
@@ -128,12 +131,16 @@ public class ToggleTemplateDelivery {
 
     public static class Sync extends Base
             implements RequestOperation<ToggleTemplateDeliveryRequest, ToggleTemplateDeliveryResponse> {
-        public Sync(SDKConfiguration sdkConfiguration, Optional<Options> options) {
-            super(sdkConfiguration, options);
+        public Sync(
+                SDKConfiguration sdkConfiguration, Optional<Options> options,
+                Headers _headers) {
+            super(
+                  sdkConfiguration, options,
+                  _headers);
         }
 
         private HttpRequest onBuildRequest(ToggleTemplateDeliveryRequest request) throws Exception {
-            HttpRequest req = buildRequest(request);
+            HttpRequest req = buildRequest(request, ToggleTemplateDeliveryRequest.class, new TypeReference<ToggleTemplateDeliveryRequest>() {});
             return sdkConfiguration.hooks().beforeRequest(createBeforeRequestContext(), req);
         }
 

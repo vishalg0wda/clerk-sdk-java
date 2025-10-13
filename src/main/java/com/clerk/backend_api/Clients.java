@@ -17,6 +17,7 @@ import com.clerk.backend_api.models.operations.VerifyClientResponse;
 import com.clerk.backend_api.operations.GetClient;
 import com.clerk.backend_api.operations.GetClientList;
 import com.clerk.backend_api.operations.VerifyClient;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Boolean;
 import java.lang.Deprecated;
@@ -27,6 +28,7 @@ import java.util.Optional;
 
 
 public class Clients {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     Clients(SDKConfiguration sdkConfiguration) {
@@ -97,7 +99,7 @@ public class Clients {
                 .offset(offset)
                 .build();
         RequestOperation<GetClientListRequest, GetClientListResponse> operation
-              = new GetClientList.Sync(sdkConfiguration, options);
+              = new GetClientList.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -136,7 +138,7 @@ public class Clients {
      */
     public VerifyClientResponse verify(Optional<? extends VerifyClientRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends VerifyClientRequestBody>, VerifyClientResponse> operation
-              = new VerifyClient.Sync(sdkConfiguration, options);
+              = new VerifyClient.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -181,7 +183,7 @@ public class Clients {
                 .clientId(clientId)
                 .build();
         RequestOperation<GetClientRequest, GetClientResponse> operation
-              = new GetClient.Sync(sdkConfiguration, options);
+              = new GetClient.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

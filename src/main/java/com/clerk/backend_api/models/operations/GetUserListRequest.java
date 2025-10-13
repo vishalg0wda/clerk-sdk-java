@@ -90,8 +90,10 @@ public class GetUserListRequest {
 
     /**
      * Returns users that match the given query.
-     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-     * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+     * ids, first and last names.
+     * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+     * matches as well.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=query")
     private Optional<String> query;
@@ -145,7 +147,8 @@ public class GetUserListRequest {
 
     /**
      * Returns users that had session activity since the given date.
-     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+     * current day.
      * Deprecated in favor of `last_active_at_after`.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -185,11 +188,16 @@ public class GetUserListRequest {
 
     /**
      * Allows to return users in a particular order.
-     * At the moment, you can order the returned users by their `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
-     * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order by.
-     * For example, if you want users to be returned in descending order according to their `created_at` property, you can use `-created_at`.
-     * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if multiple `order_by` parameters are provided, we will only keep the first one. For example,
-     * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by` parameter, which is `username`. The `created_at` parameter will be ignored in this case.
+     * At the moment, you can order the returned users by their
+     * `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
+     * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order
+     * by.
+     * For example, if you want users to be returned in descending order according to their `created_at`
+     * property, you can use `-created_at`.
+     * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if
+     * multiple `order_by` parameters are provided, we will only keep the first one. For example,
+     * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by`
+     * parameter, which is `username`. The `created_at` parameter will be ignored in this case.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=order_by")
     private Optional<String> orderBy;
@@ -362,8 +370,10 @@ public class GetUserListRequest {
 
     /**
      * Returns users that match the given query.
-     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-     * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+     * ids, first and last names.
+     * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+     * matches as well.
      */
     @JsonIgnore
     public Optional<String> query() {
@@ -433,7 +443,8 @@ public class GetUserListRequest {
 
     /**
      * Returns users that had session activity since the given date.
-     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+     * current day.
      * Deprecated in favor of `last_active_at_after`.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -483,11 +494,16 @@ public class GetUserListRequest {
 
     /**
      * Allows to return users in a particular order.
-     * At the moment, you can order the returned users by their `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
-     * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order by.
-     * For example, if you want users to be returned in descending order according to their `created_at` property, you can use `-created_at`.
-     * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if multiple `order_by` parameters are provided, we will only keep the first one. For example,
-     * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by` parameter, which is `username`. The `created_at` parameter will be ignored in this case.
+     * At the moment, you can order the returned users by their
+     * `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
+     * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order
+     * by.
+     * For example, if you want users to be returned in descending order according to their `created_at`
+     * property, you can use `-created_at`.
+     * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if
+     * multiple `order_by` parameters are provided, we will only keep the first one. For example,
+     * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by`
+     * parameter, which is `username`. The `created_at` parameter will be ignored in this case.
      */
     @JsonIgnore
     public Optional<String> orderBy() {
@@ -686,8 +702,10 @@ public class GetUserListRequest {
 
     /**
      * Returns users that match the given query.
-     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-     * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+     * ids, first and last names.
+     * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+     * matches as well.
      */
     public GetUserListRequest withQuery(String query) {
         Utils.checkNotNull(query, "query");
@@ -698,8 +716,10 @@ public class GetUserListRequest {
 
     /**
      * Returns users that match the given query.
-     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-     * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+     * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+     * ids, first and last names.
+     * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+     * matches as well.
      */
     public GetUserListRequest withQuery(Optional<String> query) {
         Utils.checkNotNull(query, "query");
@@ -852,7 +872,8 @@ public class GetUserListRequest {
 
     /**
      * Returns users that had session activity since the given date.
-     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+     * current day.
      * Deprecated in favor of `last_active_at_after`.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -867,7 +888,8 @@ public class GetUserListRequest {
 
     /**
      * Returns users that had session activity since the given date.
-     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+     * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+     * current day.
      * Deprecated in favor of `last_active_at_after`.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -967,11 +989,16 @@ public class GetUserListRequest {
 
     /**
      * Allows to return users in a particular order.
-     * At the moment, you can order the returned users by their `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
-     * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order by.
-     * For example, if you want users to be returned in descending order according to their `created_at` property, you can use `-created_at`.
-     * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if multiple `order_by` parameters are provided, we will only keep the first one. For example,
-     * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by` parameter, which is `username`. The `created_at` parameter will be ignored in this case.
+     * At the moment, you can order the returned users by their
+     * `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
+     * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order
+     * by.
+     * For example, if you want users to be returned in descending order according to their `created_at`
+     * property, you can use `-created_at`.
+     * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if
+     * multiple `order_by` parameters are provided, we will only keep the first one. For example,
+     * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by`
+     * parameter, which is `username`. The `created_at` parameter will be ignored in this case.
      */
     public GetUserListRequest withOrderBy(String orderBy) {
         Utils.checkNotNull(orderBy, "orderBy");
@@ -982,11 +1009,16 @@ public class GetUserListRequest {
 
     /**
      * Allows to return users in a particular order.
-     * At the moment, you can order the returned users by their `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
-     * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order by.
-     * For example, if you want users to be returned in descending order according to their `created_at` property, you can use `-created_at`.
-     * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if multiple `order_by` parameters are provided, we will only keep the first one. For example,
-     * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by` parameter, which is `username`. The `created_at` parameter will be ignored in this case.
+     * At the moment, you can order the returned users by their
+     * `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
+     * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order
+     * by.
+     * For example, if you want users to be returned in descending order according to their `created_at`
+     * property, you can use `-created_at`.
+     * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if
+     * multiple `order_by` parameters are provided, we will only keep the first one. For example,
+     * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by`
+     * parameter, which is `username`. The `created_at` parameter will be ignored in this case.
      */
     public GetUserListRequest withOrderBy(Optional<String> orderBy) {
         Utils.checkNotNull(orderBy, "orderBy");
@@ -1303,8 +1335,10 @@ public class GetUserListRequest {
 
         /**
          * Returns users that match the given query.
-         * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-         * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+         * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+         * ids, first and last names.
+         * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+         * matches as well.
          */
         public Builder query(String query) {
             Utils.checkNotNull(query, "query");
@@ -1314,8 +1348,10 @@ public class GetUserListRequest {
 
         /**
          * Returns users that match the given query.
-         * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user ids, first and last names.
-         * The query value doesn't need to match the exact value you are looking for, it is capable of partial matches as well.
+         * For possible matches, we check the email addresses, phone numbers, usernames, web3 wallets, user
+         * ids, first and last names.
+         * The query value doesn't need to match the exact value you are looking for, it is capable of partial
+         * matches as well.
          */
         public Builder query(Optional<String> query) {
             Utils.checkNotNull(query, "query");
@@ -1469,7 +1505,8 @@ public class GetUserListRequest {
 
         /**
          * Returns users that had session activity since the given date.
-         * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+         * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+         * current day.
          * Deprecated in favor of `last_active_at_after`.
          * 
          * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -1483,7 +1520,8 @@ public class GetUserListRequest {
 
         /**
          * Returns users that had session activity since the given date.
-         * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the current day.
+         * Example: use 1700690400000 to retrieve users that had session activity from 2023-11-23 until the
+         * current day.
          * Deprecated in favor of `last_active_at_after`.
          * 
          * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -1584,11 +1622,16 @@ public class GetUserListRequest {
 
         /**
          * Allows to return users in a particular order.
-         * At the moment, you can order the returned users by their `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
-         * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order by.
-         * For example, if you want users to be returned in descending order according to their `created_at` property, you can use `-created_at`.
-         * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if multiple `order_by` parameters are provided, we will only keep the first one. For example,
-         * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by` parameter, which is `username`. The `created_at` parameter will be ignored in this case.
+         * At the moment, you can order the returned users by their
+         * `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
+         * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order
+         * by.
+         * For example, if you want users to be returned in descending order according to their `created_at`
+         * property, you can use `-created_at`.
+         * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if
+         * multiple `order_by` parameters are provided, we will only keep the first one. For example,
+         * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by`
+         * parameter, which is `username`. The `created_at` parameter will be ignored in this case.
          */
         public Builder orderBy(String orderBy) {
             Utils.checkNotNull(orderBy, "orderBy");
@@ -1598,11 +1641,16 @@ public class GetUserListRequest {
 
         /**
          * Allows to return users in a particular order.
-         * At the moment, you can order the returned users by their `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
-         * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order by.
-         * For example, if you want users to be returned in descending order according to their `created_at` property, you can use `-created_at`.
-         * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if multiple `order_by` parameters are provided, we will only keep the first one. For example,
-         * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by` parameter, which is `username`. The `created_at` parameter will be ignored in this case.
+         * At the moment, you can order the returned users by their
+         * `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`.
+         * In order to specify the direction, you can use the `+/-` symbols prepended in the property to order
+         * by.
+         * For example, if you want users to be returned in descending order according to their `created_at`
+         * property, you can use `-created_at`.
+         * If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if
+         * multiple `order_by` parameters are provided, we will only keep the first one. For example,
+         * if you pass `order_by=username&amp;order_by=created_at`, we will consider only the first `order_by`
+         * parameter, which is `username`. The `created_at` parameter will be ignored in this case.
          */
         public Builder orderBy(Optional<String> orderBy) {
             Utils.checkNotNull(orderBy, "orderBy");

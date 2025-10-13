@@ -17,6 +17,7 @@ import com.clerk.backend_api.models.operations.ListBlocklistIdentifiersResponse;
 import com.clerk.backend_api.operations.CreateBlocklistIdentifier;
 import com.clerk.backend_api.operations.DeleteBlocklistIdentifier;
 import com.clerk.backend_api.operations.ListBlocklistIdentifiers;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.String;
@@ -24,6 +25,7 @@ import java.util.Optional;
 
 
 public class BlocklistIdentifiers {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     BlocklistIdentifiers(SDKConfiguration sdkConfiguration) {
@@ -64,7 +66,7 @@ public class BlocklistIdentifiers {
      */
     public ListBlocklistIdentifiersResponse list(Optional<Options> options) throws Exception {
         RequestlessOperation<ListBlocklistIdentifiersResponse> operation
-            = new ListBlocklistIdentifiers.Sync(sdkConfiguration, options);
+            = new ListBlocklistIdentifiers.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest());
     }
 
@@ -103,7 +105,7 @@ public class BlocklistIdentifiers {
      */
     public CreateBlocklistIdentifierResponse create(Optional<? extends CreateBlocklistIdentifierRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateBlocklistIdentifierRequestBody>, CreateBlocklistIdentifierResponse> operation
-              = new CreateBlocklistIdentifier.Sync(sdkConfiguration, options);
+              = new CreateBlocklistIdentifier.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -148,7 +150,7 @@ public class BlocklistIdentifiers {
                 .identifierId(identifierId)
                 .build();
         RequestOperation<DeleteBlocklistIdentifierRequest, DeleteBlocklistIdentifierResponse> operation
-              = new DeleteBlocklistIdentifier.Sync(sdkConfiguration, options);
+              = new DeleteBlocklistIdentifier.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

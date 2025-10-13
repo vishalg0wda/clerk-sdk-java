@@ -36,6 +36,7 @@ import com.clerk.backend_api.operations.ListInstanceOrganizationInvitations;
 import com.clerk.backend_api.operations.ListOrganizationInvitations;
 import com.clerk.backend_api.operations.ListPendingOrganizationInvitations;
 import com.clerk.backend_api.operations.RevokeOrganizationInvitation;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Deprecated;
 import java.lang.Exception;
@@ -46,6 +47,7 @@ import java.util.Optional;
 
 
 public class OrganizationInvitations {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     OrganizationInvitations(SDKConfiguration sdkConfiguration) {
@@ -103,29 +105,35 @@ public class OrganizationInvitations {
      */
     public ListInstanceOrganizationInvitationsResponse getAll(ListInstanceOrganizationInvitationsRequest request, Optional<Options> options) throws Exception {
         RequestOperation<ListInstanceOrganizationInvitationsRequest, ListInstanceOrganizationInvitationsResponse> operation
-              = new ListInstanceOrganizationInvitations.Sync(sdkConfiguration, options);
+              = new ListInstanceOrganizationInvitations.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * Create and send an organization invitation
      * 
-     * <p>Creates a new organization invitation and sends an email to the provided `email_address` with a link to accept the invitation and join the organization.
+     * <p>Creates a new organization invitation and sends an email to the provided `email_address` with a link
+     * to accept the invitation and join the organization.
      * You can specify the `role` for the invited organization member.
      * 
-     * <p>New organization invitations get a "pending" status until they are revoked by an organization administrator or accepted by the invitee.
+     * <p>New organization invitations get a "pending" status until they are revoked by an organization
+     * administrator or accepted by the invitee.
      * 
      * <p>The request body supports passing an optional `redirect_url` parameter.
-     * When the invited user clicks the link to accept the invitation, they will be redirected to the URL provided.
+     * When the invited user clicks the link to accept the invitation, they will be redirected to the URL
+     * provided.
      * Use this parameter to implement a custom invitation acceptance flow.
      * 
-     * <p>You can specify the ID of the user that will send the invitation with the `inviter_user_id` parameter.
+     * <p>You can specify the ID of the user that will send the invitation with the `inviter_user_id`
+     * parameter.
      * That user must be a member with administrator privileges in the organization.
      * Only "admin" members can create organization invitations.
      * 
      * <p>You can optionally provide public and private metadata for the organization invitation.
-     * The public metadata are visible by both the Frontend and the Backend whereas the private ones only by the Backend.
-     * When the organization invitation is accepted, the metadata will be transferred to the newly created organization membership.
+     * The public metadata are visible by both the Frontend and the Backend whereas the private ones only
+     * by the Backend.
+     * When the organization invitation is accepted, the metadata will be transferred to the newly created
+     * organization membership.
      * 
      * @return The call builder
      */
@@ -136,22 +144,28 @@ public class OrganizationInvitations {
     /**
      * Create and send an organization invitation
      * 
-     * <p>Creates a new organization invitation and sends an email to the provided `email_address` with a link to accept the invitation and join the organization.
+     * <p>Creates a new organization invitation and sends an email to the provided `email_address` with a link
+     * to accept the invitation and join the organization.
      * You can specify the `role` for the invited organization member.
      * 
-     * <p>New organization invitations get a "pending" status until they are revoked by an organization administrator or accepted by the invitee.
+     * <p>New organization invitations get a "pending" status until they are revoked by an organization
+     * administrator or accepted by the invitee.
      * 
      * <p>The request body supports passing an optional `redirect_url` parameter.
-     * When the invited user clicks the link to accept the invitation, they will be redirected to the URL provided.
+     * When the invited user clicks the link to accept the invitation, they will be redirected to the URL
+     * provided.
      * Use this parameter to implement a custom invitation acceptance flow.
      * 
-     * <p>You can specify the ID of the user that will send the invitation with the `inviter_user_id` parameter.
+     * <p>You can specify the ID of the user that will send the invitation with the `inviter_user_id`
+     * parameter.
      * That user must be a member with administrator privileges in the organization.
      * Only "admin" members can create organization invitations.
      * 
      * <p>You can optionally provide public and private metadata for the organization invitation.
-     * The public metadata are visible by both the Frontend and the Backend whereas the private ones only by the Backend.
-     * When the organization invitation is accepted, the metadata will be transferred to the newly created organization membership.
+     * The public metadata are visible by both the Frontend and the Backend whereas the private ones only
+     * by the Backend.
+     * When the organization invitation is accepted, the metadata will be transferred to the newly created
+     * organization membership.
      * 
      * @param organizationId The ID of the organization for which to send the invitation
      * @return The response from the API call
@@ -164,22 +178,28 @@ public class OrganizationInvitations {
     /**
      * Create and send an organization invitation
      * 
-     * <p>Creates a new organization invitation and sends an email to the provided `email_address` with a link to accept the invitation and join the organization.
+     * <p>Creates a new organization invitation and sends an email to the provided `email_address` with a link
+     * to accept the invitation and join the organization.
      * You can specify the `role` for the invited organization member.
      * 
-     * <p>New organization invitations get a "pending" status until they are revoked by an organization administrator or accepted by the invitee.
+     * <p>New organization invitations get a "pending" status until they are revoked by an organization
+     * administrator or accepted by the invitee.
      * 
      * <p>The request body supports passing an optional `redirect_url` parameter.
-     * When the invited user clicks the link to accept the invitation, they will be redirected to the URL provided.
+     * When the invited user clicks the link to accept the invitation, they will be redirected to the URL
+     * provided.
      * Use this parameter to implement a custom invitation acceptance flow.
      * 
-     * <p>You can specify the ID of the user that will send the invitation with the `inviter_user_id` parameter.
+     * <p>You can specify the ID of the user that will send the invitation with the `inviter_user_id`
+     * parameter.
      * That user must be a member with administrator privileges in the organization.
      * Only "admin" members can create organization invitations.
      * 
      * <p>You can optionally provide public and private metadata for the organization invitation.
-     * The public metadata are visible by both the Frontend and the Backend whereas the private ones only by the Backend.
-     * When the organization invitation is accepted, the metadata will be transferred to the newly created organization membership.
+     * The public metadata are visible by both the Frontend and the Backend whereas the private ones only
+     * by the Backend.
+     * When the organization invitation is accepted, the metadata will be transferred to the newly created
+     * organization membership.
      * 
      * @param organizationId The ID of the organization for which to send the invitation
      * @param requestBody 
@@ -197,7 +217,7 @@ public class OrganizationInvitations {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<CreateOrganizationInvitationRequest, CreateOrganizationInvitationResponse> operation
-              = new CreateOrganizationInvitation.Sync(sdkConfiguration, options);
+              = new CreateOrganizationInvitation.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -252,26 +272,32 @@ public class OrganizationInvitations {
      */
     public ListOrganizationInvitationsResponse list(ListOrganizationInvitationsRequest request, Optional<Options> options) throws Exception {
         RequestOperation<ListOrganizationInvitationsRequest, ListOrganizationInvitationsResponse> operation
-              = new ListOrganizationInvitations.Sync(sdkConfiguration, options);
+              = new ListOrganizationInvitations.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * Bulk create and send organization invitations
      * 
-     * <p>Creates new organization invitations in bulk and sends out emails to the provided email addresses with a link to accept the invitation and join the organization.
+     * <p>Creates new organization invitations in bulk and sends out emails to the provided email addresses
+     * with a link to accept the invitation and join the organization.
      * You can specify a different `role` for each invited organization member.
-     * New organization invitations get a "pending" status until they are revoked by an organization administrator or accepted by the invitee.
+     * New organization invitations get a "pending" status until they are revoked by an organization
+     * administrator or accepted by the invitee.
      * The request body supports passing an optional `redirect_url` parameter for each invitation.
-     * When the invited user clicks the link to accept the invitation, they will be redirected to the provided URL.
+     * When the invited user clicks the link to accept the invitation, they will be redirected to the
+     * provided URL.
      * Use this parameter to implement a custom invitation acceptance flow.
-     * You can specify the ID of the user that will send the invitation with the `inviter_user_id` parameter. Each invitation
+     * You can specify the ID of the user that will send the invitation with the `inviter_user_id`
+     * parameter. Each invitation
      * can have a different inviter user.
      * Inviter users must be members with administrator privileges in the organization.
      * Only "admin" members can create organization invitations.
-     * You can optionally provide public and private metadata for each organization invitation. The public metadata are visible
+     * You can optionally provide public and private metadata for each organization invitation. The public
+     * metadata are visible
      * by both the Frontend and the Backend, whereas the private metadata are only visible by the Backend.
-     * When the organization invitation is accepted, the metadata will be transferred to the newly created organization membership.
+     * When the organization invitation is accepted, the metadata will be transferred to the newly created
+     * organization membership.
      * 
      * @return The call builder
      */
@@ -282,19 +308,25 @@ public class OrganizationInvitations {
     /**
      * Bulk create and send organization invitations
      * 
-     * <p>Creates new organization invitations in bulk and sends out emails to the provided email addresses with a link to accept the invitation and join the organization.
+     * <p>Creates new organization invitations in bulk and sends out emails to the provided email addresses
+     * with a link to accept the invitation and join the organization.
      * You can specify a different `role` for each invited organization member.
-     * New organization invitations get a "pending" status until they are revoked by an organization administrator or accepted by the invitee.
+     * New organization invitations get a "pending" status until they are revoked by an organization
+     * administrator or accepted by the invitee.
      * The request body supports passing an optional `redirect_url` parameter for each invitation.
-     * When the invited user clicks the link to accept the invitation, they will be redirected to the provided URL.
+     * When the invited user clicks the link to accept the invitation, they will be redirected to the
+     * provided URL.
      * Use this parameter to implement a custom invitation acceptance flow.
-     * You can specify the ID of the user that will send the invitation with the `inviter_user_id` parameter. Each invitation
+     * You can specify the ID of the user that will send the invitation with the `inviter_user_id`
+     * parameter. Each invitation
      * can have a different inviter user.
      * Inviter users must be members with administrator privileges in the organization.
      * Only "admin" members can create organization invitations.
-     * You can optionally provide public and private metadata for each organization invitation. The public metadata are visible
+     * You can optionally provide public and private metadata for each organization invitation. The public
+     * metadata are visible
      * by both the Frontend and the Backend, whereas the private metadata are only visible by the Backend.
-     * When the organization invitation is accepted, the metadata will be transferred to the newly created organization membership.
+     * When the organization invitation is accepted, the metadata will be transferred to the newly created
+     * organization membership.
      * 
      * @param organizationId The organization ID.
      * @param requestBody 
@@ -308,19 +340,25 @@ public class OrganizationInvitations {
     /**
      * Bulk create and send organization invitations
      * 
-     * <p>Creates new organization invitations in bulk and sends out emails to the provided email addresses with a link to accept the invitation and join the organization.
+     * <p>Creates new organization invitations in bulk and sends out emails to the provided email addresses
+     * with a link to accept the invitation and join the organization.
      * You can specify a different `role` for each invited organization member.
-     * New organization invitations get a "pending" status until they are revoked by an organization administrator or accepted by the invitee.
+     * New organization invitations get a "pending" status until they are revoked by an organization
+     * administrator or accepted by the invitee.
      * The request body supports passing an optional `redirect_url` parameter for each invitation.
-     * When the invited user clicks the link to accept the invitation, they will be redirected to the provided URL.
+     * When the invited user clicks the link to accept the invitation, they will be redirected to the
+     * provided URL.
      * Use this parameter to implement a custom invitation acceptance flow.
-     * You can specify the ID of the user that will send the invitation with the `inviter_user_id` parameter. Each invitation
+     * You can specify the ID of the user that will send the invitation with the `inviter_user_id`
+     * parameter. Each invitation
      * can have a different inviter user.
      * Inviter users must be members with administrator privileges in the organization.
      * Only "admin" members can create organization invitations.
-     * You can optionally provide public and private metadata for each organization invitation. The public metadata are visible
+     * You can optionally provide public and private metadata for each organization invitation. The public
+     * metadata are visible
      * by both the Frontend and the Backend, whereas the private metadata are only visible by the Backend.
-     * When the organization invitation is accepted, the metadata will be transferred to the newly created organization membership.
+     * When the organization invitation is accepted, the metadata will be transferred to the newly created
+     * organization membership.
      * 
      * @param organizationId The organization ID.
      * @param requestBody 
@@ -338,7 +376,7 @@ public class OrganizationInvitations {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<CreateOrganizationInvitationBulkRequest, CreateOrganizationInvitationBulkResponse> operation
-              = new CreateOrganizationInvitationBulk.Sync(sdkConfiguration, options);
+              = new CreateOrganizationInvitationBulk.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -346,7 +384,8 @@ public class OrganizationInvitations {
      * Get a list of pending organization invitations
      * 
      * <p>This request returns the list of organization invitations with "pending" status.
-     * These are the organization invitations that can still be used to join the organization, but have not been accepted by the invited user yet.
+     * These are the organization invitations that can still be used to join the organization, but have not
+     * been accepted by the invited user yet.
      * Results can be paginated using the optional `limit` and `offset` query parameters.
      * The organization invitations are ordered by descending creation date.
      * Most recent invitations will be returned first.
@@ -364,7 +403,8 @@ public class OrganizationInvitations {
      * Get a list of pending organization invitations
      * 
      * <p>This request returns the list of organization invitations with "pending" status.
-     * These are the organization invitations that can still be used to join the organization, but have not been accepted by the invited user yet.
+     * These are the organization invitations that can still be used to join the organization, but have not
+     * been accepted by the invited user yet.
      * Results can be paginated using the optional `limit` and `offset` query parameters.
      * The organization invitations are ordered by descending creation date.
      * Most recent invitations will be returned first.
@@ -385,7 +425,8 @@ public class OrganizationInvitations {
      * Get a list of pending organization invitations
      * 
      * <p>This request returns the list of organization invitations with "pending" status.
-     * These are the organization invitations that can still be used to join the organization, but have not been accepted by the invited user yet.
+     * These are the organization invitations that can still be used to join the organization, but have not
+     * been accepted by the invited user yet.
      * Results can be paginated using the optional `limit` and `offset` query parameters.
      * The organization invitations are ordered by descending creation date.
      * Most recent invitations will be returned first.
@@ -414,7 +455,7 @@ public class OrganizationInvitations {
                 .offset(offset)
                 .build();
         RequestOperation<ListPendingOrganizationInvitationsRequest, ListPendingOrganizationInvitationsResponse> operation
-              = new ListPendingOrganizationInvitations.Sync(sdkConfiguration, options);
+              = new ListPendingOrganizationInvitations.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -464,7 +505,7 @@ public class OrganizationInvitations {
                 .invitationId(invitationId)
                 .build();
         RequestOperation<GetOrganizationInvitationRequest, GetOrganizationInvitationResponse> operation
-              = new GetOrganizationInvitation.Sync(sdkConfiguration, options);
+              = new GetOrganizationInvitation.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -472,9 +513,11 @@ public class OrganizationInvitations {
      * Revoke a pending organization invitation
      * 
      * <p>Use this request to revoke a previously issued organization invitation.
-     * Revoking an organization invitation makes it invalid; the invited user will no longer be able to join the organization with the revoked invitation.
+     * Revoking an organization invitation makes it invalid; the invited user will no longer be able to
+     * join the organization with the revoked invitation.
      * Only organization invitations with "pending" status can be revoked.
-     * The request accepts the `requesting_user_id` parameter to specify the user which revokes the invitation.
+     * The request accepts the `requesting_user_id` parameter to specify the user which revokes the
+     * invitation.
      * Only users with "admin" role can revoke invitations.
      * 
      * @return The call builder
@@ -487,9 +530,11 @@ public class OrganizationInvitations {
      * Revoke a pending organization invitation
      * 
      * <p>Use this request to revoke a previously issued organization invitation.
-     * Revoking an organization invitation makes it invalid; the invited user will no longer be able to join the organization with the revoked invitation.
+     * Revoking an organization invitation makes it invalid; the invited user will no longer be able to
+     * join the organization with the revoked invitation.
      * Only organization invitations with "pending" status can be revoked.
-     * The request accepts the `requesting_user_id` parameter to specify the user which revokes the invitation.
+     * The request accepts the `requesting_user_id` parameter to specify the user which revokes the
+     * invitation.
      * Only users with "admin" role can revoke invitations.
      * 
      * @param organizationId The organization ID.
@@ -506,9 +551,11 @@ public class OrganizationInvitations {
      * Revoke a pending organization invitation
      * 
      * <p>Use this request to revoke a previously issued organization invitation.
-     * Revoking an organization invitation makes it invalid; the invited user will no longer be able to join the organization with the revoked invitation.
+     * Revoking an organization invitation makes it invalid; the invited user will no longer be able to
+     * join the organization with the revoked invitation.
      * Only organization invitations with "pending" status can be revoked.
-     * The request accepts the `requesting_user_id` parameter to specify the user which revokes the invitation.
+     * The request accepts the `requesting_user_id` parameter to specify the user which revokes the
+     * invitation.
      * Only users with "admin" role can revoke invitations.
      * 
      * @param organizationId The organization ID.
@@ -529,7 +576,7 @@ public class OrganizationInvitations {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<RevokeOrganizationInvitationRequest, RevokeOrganizationInvitationResponse> operation
-              = new RevokeOrganizationInvitation.Sync(sdkConfiguration, options);
+              = new RevokeOrganizationInvitation.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

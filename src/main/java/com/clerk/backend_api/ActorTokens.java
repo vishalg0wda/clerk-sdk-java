@@ -13,6 +13,7 @@ import com.clerk.backend_api.models.operations.RevokeActorTokenRequestBuilder;
 import com.clerk.backend_api.models.operations.RevokeActorTokenResponse;
 import com.clerk.backend_api.operations.CreateActorToken;
 import com.clerk.backend_api.operations.RevokeActorToken;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.String;
@@ -20,6 +21,7 @@ import java.util.Optional;
 
 
 public class ActorTokens {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     ActorTokens(SDKConfiguration sdkConfiguration) {
@@ -30,7 +32,8 @@ public class ActorTokens {
      * Create actor token
      * 
      * <p>Create an actor token that can be used to impersonate the given user.
-     * The `actor` parameter needs to include at least a "sub" key whose value is the ID of the actor (impersonating) user.
+     * The `actor` parameter needs to include at least a "sub" key whose value is the ID of the actor
+     * (impersonating) user.
      * 
      * @return The call builder
      */
@@ -42,7 +45,8 @@ public class ActorTokens {
      * Create actor token
      * 
      * <p>Create an actor token that can be used to impersonate the given user.
-     * The `actor` parameter needs to include at least a "sub" key whose value is the ID of the actor (impersonating) user.
+     * The `actor` parameter needs to include at least a "sub" key whose value is the ID of the actor
+     * (impersonating) user.
      * 
      * @return The response from the API call
      * @throws Exception if the API call fails
@@ -55,7 +59,8 @@ public class ActorTokens {
      * Create actor token
      * 
      * <p>Create an actor token that can be used to impersonate the given user.
-     * The `actor` parameter needs to include at least a "sub" key whose value is the ID of the actor (impersonating) user.
+     * The `actor` parameter needs to include at least a "sub" key whose value is the ID of the actor
+     * (impersonating) user.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -64,7 +69,7 @@ public class ActorTokens {
      */
     public CreateActorTokenResponse create(Optional<? extends CreateActorTokenRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateActorTokenRequestBody>, CreateActorTokenResponse> operation
-              = new CreateActorToken.Sync(sdkConfiguration, options);
+              = new CreateActorToken.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -109,7 +114,7 @@ public class ActorTokens {
                 .actorTokenId(actorTokenId)
                 .build();
         RequestOperation<RevokeActorTokenRequest, RevokeActorTokenResponse> operation
-              = new RevokeActorToken.Sync(sdkConfiguration, options);
+              = new RevokeActorToken.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

@@ -14,12 +14,14 @@ import com.clerk.backend_api.models.operations.GenerateSvixAuthURLResponse;
 import com.clerk.backend_api.operations.CreateSvixApp;
 import com.clerk.backend_api.operations.DeleteSvixApp;
 import com.clerk.backend_api.operations.GenerateSvixAuthURL;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.util.Optional;
 
 
 public class Webhooks {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     Webhooks(SDKConfiguration sdkConfiguration) {
@@ -60,7 +62,7 @@ public class Webhooks {
      */
     public CreateSvixAppResponse createSvixApp(Optional<Options> options) throws Exception {
         RequestlessOperation<CreateSvixAppResponse> operation
-            = new CreateSvixApp.Sync(sdkConfiguration, options);
+            = new CreateSvixApp.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest());
     }
 
@@ -98,7 +100,7 @@ public class Webhooks {
      */
     public DeleteSvixAppResponse deleteSvixApp(Optional<Options> options) throws Exception {
         RequestlessOperation<DeleteSvixAppResponse> operation
-            = new DeleteSvixApp.Sync(sdkConfiguration, options);
+            = new DeleteSvixApp.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest());
     }
 
@@ -136,7 +138,7 @@ public class Webhooks {
      */
     public GenerateSvixAuthURLResponse generateSvixAuthURL(Optional<Options> options) throws Exception {
         RequestlessOperation<GenerateSvixAuthURLResponse> operation
-            = new GenerateSvixAuthURL.Sync(sdkConfiguration, options);
+            = new GenerateSvixAuthURL.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest());
     }
 

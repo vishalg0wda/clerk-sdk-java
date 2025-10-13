@@ -26,6 +26,7 @@ import com.clerk.backend_api.operations.DeleteJWTTemplate;
 import com.clerk.backend_api.operations.GetJWTTemplate;
 import com.clerk.backend_api.operations.ListJWTTemplates;
 import com.clerk.backend_api.operations.UpdateJWTTemplate;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Boolean;
 import java.lang.Exception;
@@ -35,6 +36,7 @@ import java.util.Optional;
 
 
 public class JwtTemplates {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     JwtTemplates(SDKConfiguration sdkConfiguration) {
@@ -87,7 +89,7 @@ public class JwtTemplates {
                 .offset(offset)
                 .build();
         RequestOperation<ListJWTTemplatesRequest, ListJWTTemplatesResponse> operation
-              = new ListJWTTemplates.Sync(sdkConfiguration, options);
+              = new ListJWTTemplates.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -126,7 +128,7 @@ public class JwtTemplates {
      */
     public CreateJWTTemplateResponse create(Optional<? extends CreateJWTTemplateRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateJWTTemplateRequestBody>, CreateJWTTemplateResponse> operation
-              = new CreateJWTTemplate.Sync(sdkConfiguration, options);
+              = new CreateJWTTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -171,7 +173,7 @@ public class JwtTemplates {
                 .templateId(templateId)
                 .build();
         RequestOperation<GetJWTTemplateRequest, GetJWTTemplateResponse> operation
-              = new GetJWTTemplate.Sync(sdkConfiguration, options);
+              = new GetJWTTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -220,7 +222,7 @@ public class JwtTemplates {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateJWTTemplateRequest, UpdateJWTTemplateResponse> operation
-              = new UpdateJWTTemplate.Sync(sdkConfiguration, options);
+              = new UpdateJWTTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -259,7 +261,7 @@ public class JwtTemplates {
                 .templateId(templateId)
                 .build();
         RequestOperation<DeleteJWTTemplateRequest, DeleteJWTTemplateResponse> operation
-              = new DeleteJWTTemplate.Sync(sdkConfiguration, options);
+              = new DeleteJWTTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

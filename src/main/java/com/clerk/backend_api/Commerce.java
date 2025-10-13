@@ -5,9 +5,13 @@ package com.clerk.backend_api;
 
 import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
+import com.clerk.backend_api.models.components.ExtendFreeTrialRequest;
 import com.clerk.backend_api.models.operations.CancelCommerceSubscriptionItemRequest;
 import com.clerk.backend_api.models.operations.CancelCommerceSubscriptionItemRequestBuilder;
 import com.clerk.backend_api.models.operations.CancelCommerceSubscriptionItemResponse;
+import com.clerk.backend_api.models.operations.ExtendCommerceSubscriptionItemFreeTrialRequest;
+import com.clerk.backend_api.models.operations.ExtendCommerceSubscriptionItemFreeTrialRequestBuilder;
+import com.clerk.backend_api.models.operations.ExtendCommerceSubscriptionItemFreeTrialResponse;
 import com.clerk.backend_api.models.operations.GetCommercePlanListRequest;
 import com.clerk.backend_api.models.operations.GetCommercePlanListRequestBuilder;
 import com.clerk.backend_api.models.operations.GetCommercePlanListResponse;
@@ -16,8 +20,10 @@ import com.clerk.backend_api.models.operations.GetCommerceSubscriptionItemListRe
 import com.clerk.backend_api.models.operations.GetCommerceSubscriptionItemListResponse;
 import com.clerk.backend_api.models.operations.PayerType;
 import com.clerk.backend_api.operations.CancelCommerceSubscriptionItem;
+import com.clerk.backend_api.operations.ExtendCommerceSubscriptionItemFreeTrial;
 import com.clerk.backend_api.operations.GetCommercePlanList;
 import com.clerk.backend_api.operations.GetCommerceSubscriptionItemList;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Boolean;
 import java.lang.Exception;
@@ -27,6 +33,7 @@ import java.util.Optional;
 
 
 public class Commerce {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     Commerce(SDKConfiguration sdkConfiguration) {
@@ -36,8 +43,10 @@ public class Commerce {
     /**
      * List all commerce plans
      * 
-     * <p>Returns a list of all commerce plans for the instance. The plans are returned sorted by creation date,
-     * with the newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+     * <p>Returns a list of all commerce plans for the instance. The plans are returned sorted by creation
+     * date,
+     * with the newest plans appearing first. This includes both free and paid plans. Pagination is
+     * supported.
      * 
      * @return The call builder
      */
@@ -48,8 +57,10 @@ public class Commerce {
     /**
      * List all commerce plans
      * 
-     * <p>Returns a list of all commerce plans for the instance. The plans are returned sorted by creation date,
-     * with the newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+     * <p>Returns a list of all commerce plans for the instance. The plans are returned sorted by creation
+     * date,
+     * with the newest plans appearing first. This includes both free and paid plans. Pagination is
+     * supported.
      * 
      * @return The response from the API call
      * @throws Exception if the API call fails
@@ -62,8 +73,10 @@ public class Commerce {
     /**
      * List all commerce plans
      * 
-     * <p>Returns a list of all commerce plans for the instance. The plans are returned sorted by creation date,
-     * with the newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+     * <p>Returns a list of all commerce plans for the instance. The plans are returned sorted by creation
+     * date,
+     * with the newest plans appearing first. This includes both free and paid plans. Pagination is
+     * supported.
      * 
      * @param paginated Whether to paginate the results.
      *         If true, the results will be paginated.
@@ -91,15 +104,17 @@ public class Commerce {
                 .payerType(payerType)
                 .build();
         RequestOperation<GetCommercePlanListRequest, GetCommercePlanListResponse> operation
-              = new GetCommercePlanList.Sync(sdkConfiguration, options);
+              = new GetCommercePlanList.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * List all subscription items
      * 
-     * <p>Returns a list of all subscription items for the instance. The subscription items are returned sorted by creation date,
-     * with the newest appearing first. This includes subscriptions for both users and organizations. Pagination is supported.
+     * <p>Returns a list of all subscription items for the instance. The subscription items are returned
+     * sorted by creation date,
+     * with the newest appearing first. This includes subscriptions for both users and organizations.
+     * Pagination is supported.
      * 
      * @return The call builder
      */
@@ -110,8 +125,10 @@ public class Commerce {
     /**
      * List all subscription items
      * 
-     * <p>Returns a list of all subscription items for the instance. The subscription items are returned sorted by creation date,
-     * with the newest appearing first. This includes subscriptions for both users and organizations. Pagination is supported.
+     * <p>Returns a list of all subscription items for the instance. The subscription items are returned
+     * sorted by creation date,
+     * with the newest appearing first. This includes subscriptions for both users and organizations.
+     * Pagination is supported.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -124,8 +141,10 @@ public class Commerce {
     /**
      * List all subscription items
      * 
-     * <p>Returns a list of all subscription items for the instance. The subscription items are returned sorted by creation date,
-     * with the newest appearing first. This includes subscriptions for both users and organizations. Pagination is supported.
+     * <p>Returns a list of all subscription items for the instance. The subscription items are returned
+     * sorted by creation date,
+     * with the newest appearing first. This includes subscriptions for both users and organizations.
+     * Pagination is supported.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -134,14 +153,15 @@ public class Commerce {
      */
     public GetCommerceSubscriptionItemListResponse listSubscriptionItems(GetCommerceSubscriptionItemListRequest request, Optional<Options> options) throws Exception {
         RequestOperation<GetCommerceSubscriptionItemListRequest, GetCommerceSubscriptionItemListResponse> operation
-              = new GetCommerceSubscriptionItemList.Sync(sdkConfiguration, options);
+              = new GetCommerceSubscriptionItemList.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * Cancel a subscription item
      * 
-     * <p>Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the current billing period.
+     * <p>Cancel a specific subscription item. The subscription item can be canceled immediately or at the end
+     * of the current billing period.
      * 
      * @return The call builder
      */
@@ -152,7 +172,8 @@ public class Commerce {
     /**
      * Cancel a subscription item
      * 
-     * <p>Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the current billing period.
+     * <p>Cancel a specific subscription item. The subscription item can be canceled immediately or at the end
+     * of the current billing period.
      * 
      * @param subscriptionItemId The ID of the subscription item to cancel
      * @return The response from the API call
@@ -165,7 +186,8 @@ public class Commerce {
     /**
      * Cancel a subscription item
      * 
-     * <p>Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the current billing period.
+     * <p>Cancel a specific subscription item. The subscription item can be canceled immediately or at the end
+     * of the current billing period.
      * 
      * @param subscriptionItemId The ID of the subscription item to cancel
      * @param endNow Whether to cancel the subscription immediately (true) or at the end of the current billing period (false, default)
@@ -183,7 +205,75 @@ public class Commerce {
                 .endNow(endNow)
                 .build();
         RequestOperation<CancelCommerceSubscriptionItemRequest, CancelCommerceSubscriptionItemResponse> operation
-              = new CancelCommerceSubscriptionItem.Sync(sdkConfiguration, options);
+              = new CancelCommerceSubscriptionItem.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Extend free trial for a subscription item
+     * 
+     * <p>Extends the free trial period for a specific subscription item to the specified timestamp.
+     * The subscription item must be currently in a free trial period, and the plan must support free
+     * trials.
+     * The timestamp must be in the future and not more than 365 days from the end of the current trial
+     * period
+     * This operation is idempotent - repeated requests with the same timestamp will not change the trial
+     * period.
+     * 
+     * @return The call builder
+     */
+    public ExtendCommerceSubscriptionItemFreeTrialRequestBuilder extendSubscriptionItemFreeTrial() {
+        return new ExtendCommerceSubscriptionItemFreeTrialRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Extend free trial for a subscription item
+     * 
+     * <p>Extends the free trial period for a specific subscription item to the specified timestamp.
+     * The subscription item must be currently in a free trial period, and the plan must support free
+     * trials.
+     * The timestamp must be in the future and not more than 365 days from the end of the current trial
+     * period
+     * This operation is idempotent - repeated requests with the same timestamp will not change the trial
+     * period.
+     * 
+     * @param subscriptionItemId The ID of the subscription item to extend the free trial for
+     * @param extendFreeTrialRequest 
+     * @return The response from the API call
+     * @throws Exception if the API call fails
+     */
+    public ExtendCommerceSubscriptionItemFreeTrialResponse extendSubscriptionItemFreeTrial(String subscriptionItemId, ExtendFreeTrialRequest extendFreeTrialRequest) throws Exception {
+        return extendSubscriptionItemFreeTrial(subscriptionItemId, extendFreeTrialRequest, Optional.empty());
+    }
+
+    /**
+     * Extend free trial for a subscription item
+     * 
+     * <p>Extends the free trial period for a specific subscription item to the specified timestamp.
+     * The subscription item must be currently in a free trial period, and the plan must support free
+     * trials.
+     * The timestamp must be in the future and not more than 365 days from the end of the current trial
+     * period
+     * This operation is idempotent - repeated requests with the same timestamp will not change the trial
+     * period.
+     * 
+     * @param subscriptionItemId The ID of the subscription item to extend the free trial for
+     * @param extendFreeTrialRequest 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws Exception if the API call fails
+     */
+    public ExtendCommerceSubscriptionItemFreeTrialResponse extendSubscriptionItemFreeTrial(
+            String subscriptionItemId, ExtendFreeTrialRequest extendFreeTrialRequest,
+            Optional<Options> options) throws Exception {
+        ExtendCommerceSubscriptionItemFreeTrialRequest request =
+            ExtendCommerceSubscriptionItemFreeTrialRequest
+                .builder()
+                .subscriptionItemId(subscriptionItemId)
+                .extendFreeTrialRequest(extendFreeTrialRequest)
+                .build();
+        RequestOperation<ExtendCommerceSubscriptionItemFreeTrialRequest, ExtendCommerceSubscriptionItemFreeTrialResponse> operation
+              = new ExtendCommerceSubscriptionItemFreeTrial.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

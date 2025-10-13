@@ -13,6 +13,7 @@ import com.clerk.backend_api.models.operations.RevokeSignInTokenRequestBuilder;
 import com.clerk.backend_api.models.operations.RevokeSignInTokenResponse;
 import com.clerk.backend_api.operations.CreateSignInToken;
 import com.clerk.backend_api.operations.RevokeSignInToken;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.String;
@@ -20,6 +21,7 @@ import java.util.Optional;
 
 
 public class SignInTokens {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     SignInTokens(SDKConfiguration sdkConfiguration) {
@@ -67,7 +69,7 @@ public class SignInTokens {
      */
     public CreateSignInTokenResponse create(Optional<? extends CreateSignInTokenRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateSignInTokenRequestBody>, CreateSignInTokenResponse> operation
-              = new CreateSignInToken.Sync(sdkConfiguration, options);
+              = new CreateSignInToken.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -112,7 +114,7 @@ public class SignInTokens {
                 .signInTokenId(signInTokenId)
                 .build();
         RequestOperation<RevokeSignInTokenRequest, RevokeSignInTokenResponse> operation
-              = new RevokeSignInToken.Sync(sdkConfiguration, options);
+              = new RevokeSignInToken.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

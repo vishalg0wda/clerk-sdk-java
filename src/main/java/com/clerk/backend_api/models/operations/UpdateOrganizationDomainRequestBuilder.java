@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.UpdateOrganizationDomain;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -21,6 +22,7 @@ public class UpdateOrganizationDomainRequestBuilder {
     private UpdateOrganizationDomainRequestBody requestBody;
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public UpdateOrganizationDomainRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -72,7 +74,7 @@ public class UpdateOrganizationDomainRequestBuilder {
             .build());
 
         RequestOperation<UpdateOrganizationDomainRequest, UpdateOrganizationDomainResponse> operation
-              = new UpdateOrganizationDomain.Sync(sdkConfiguration, options);
+              = new UpdateOrganizationDomain.Sync(sdkConfiguration, options, _headers);
         UpdateOrganizationDomainRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

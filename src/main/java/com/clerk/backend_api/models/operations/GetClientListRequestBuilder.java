@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.GetClientList;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.LazySingletonValue;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
@@ -30,6 +31,7 @@ public class GetClientListRequestBuilder {
                             new TypeReference<Optional<Long>>() {});
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public GetClientListRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -105,7 +107,7 @@ public class GetClientListRequestBuilder {
             .build());
 
         RequestOperation<GetClientListRequest, GetClientListResponse> operation
-              = new GetClientList.Sync(sdkConfiguration, options);
+              = new GetClientList.Sync(sdkConfiguration, options, _headers);
         GetClientListRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

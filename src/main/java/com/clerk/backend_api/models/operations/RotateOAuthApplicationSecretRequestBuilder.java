@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.RotateOAuthApplicationSecret;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -19,6 +20,7 @@ public class RotateOAuthApplicationSecretRequestBuilder {
     private String oauthApplicationId;
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public RotateOAuthApplicationSecretRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -56,7 +58,7 @@ public class RotateOAuthApplicationSecretRequestBuilder {
             .build());
 
         RequestOperation<RotateOAuthApplicationSecretRequest, RotateOAuthApplicationSecretResponse> operation
-              = new RotateOAuthApplicationSecret.Sync(sdkConfiguration, options);
+              = new RotateOAuthApplicationSecret.Sync(sdkConfiguration, options, _headers);
         RotateOAuthApplicationSecretRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

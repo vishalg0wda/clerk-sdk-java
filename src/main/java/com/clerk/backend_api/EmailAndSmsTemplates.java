@@ -11,6 +11,7 @@ import com.clerk.backend_api.models.operations.UpsertTemplateRequestBody;
 import com.clerk.backend_api.models.operations.UpsertTemplateRequestBuilder;
 import com.clerk.backend_api.models.operations.UpsertTemplateResponse;
 import com.clerk.backend_api.operations.UpsertTemplate;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Deprecated;
 import java.lang.Exception;
@@ -19,6 +20,7 @@ import java.util.Optional;
 
 
 public class EmailAndSmsTemplates {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     EmailAndSmsTemplates(SDKConfiguration sdkConfiguration) {
@@ -80,7 +82,7 @@ public class EmailAndSmsTemplates {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpsertTemplateRequest, UpsertTemplateResponse> operation
-              = new UpsertTemplate.Sync(sdkConfiguration, options);
+              = new UpsertTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

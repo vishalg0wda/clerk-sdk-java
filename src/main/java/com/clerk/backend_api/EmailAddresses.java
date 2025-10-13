@@ -22,6 +22,7 @@ import com.clerk.backend_api.operations.CreateEmailAddress;
 import com.clerk.backend_api.operations.DeleteEmailAddress;
 import com.clerk.backend_api.operations.GetEmailAddress;
 import com.clerk.backend_api.operations.UpdateEmailAddress;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.String;
@@ -29,6 +30,7 @@ import java.util.Optional;
 
 
 public class EmailAddresses {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     EmailAddresses(SDKConfiguration sdkConfiguration) {
@@ -70,7 +72,7 @@ public class EmailAddresses {
      */
     public CreateEmailAddressResponse create(Optional<? extends CreateEmailAddressRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateEmailAddressRequestBody>, CreateEmailAddressResponse> operation
-              = new CreateEmailAddress.Sync(sdkConfiguration, options);
+              = new CreateEmailAddress.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -115,7 +117,7 @@ public class EmailAddresses {
                 .emailAddressId(emailAddressId)
                 .build();
         RequestOperation<GetEmailAddressRequest, GetEmailAddressResponse> operation
-              = new GetEmailAddress.Sync(sdkConfiguration, options);
+              = new GetEmailAddress.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -160,7 +162,7 @@ public class EmailAddresses {
                 .emailAddressId(emailAddressId)
                 .build();
         RequestOperation<DeleteEmailAddressRequest, DeleteEmailAddressResponse> operation
-              = new DeleteEmailAddress.Sync(sdkConfiguration, options);
+              = new DeleteEmailAddress.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -209,7 +211,7 @@ public class EmailAddresses {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateEmailAddressRequest, UpdateEmailAddressResponse> operation
-              = new UpdateEmailAddress.Sync(sdkConfiguration, options);
+              = new UpdateEmailAddress.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

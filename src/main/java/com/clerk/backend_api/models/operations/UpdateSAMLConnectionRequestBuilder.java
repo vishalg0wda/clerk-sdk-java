@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.UpdateSAMLConnection;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -20,6 +21,7 @@ public class UpdateSAMLConnectionRequestBuilder {
     private UpdateSAMLConnectionRequestBody requestBody;
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public UpdateSAMLConnectionRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -64,7 +66,7 @@ public class UpdateSAMLConnectionRequestBuilder {
             .build());
 
         RequestOperation<UpdateSAMLConnectionRequest, UpdateSAMLConnectionResponse> operation
-              = new UpdateSAMLConnection.Sync(sdkConfiguration, options);
+              = new UpdateSAMLConnection.Sync(sdkConfiguration, options, _headers);
         UpdateSAMLConnectionRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

@@ -26,7 +26,8 @@ public class Two {
     private String name;
 
     /**
-     * The domain of your organization. Sign in flows using an email with this domain, will use this SAML Connection.
+     * The domain of your organization. Sign in flows using an email with this domain, will use this SAML
+     * Connection.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
@@ -36,7 +37,8 @@ public class Two {
     private Optional<String> domain;
 
     /**
-     * The domains of your organization. Sign in flows using an email with one of these domains, will use this SAML Connection.
+     * The domains of your organization. Sign in flows using an email with one of these domains, will use
+     * this SAML Connection.
      */
     @JsonProperty("domains")
     private List<String> domains;
@@ -69,14 +71,16 @@ public class Two {
     private JsonNullable<String> idpCertificate;
 
     /**
-     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties
+     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+     * individual properties
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("idp_metadata_url")
     private JsonNullable<String> idpMetadataUrl;
 
     /**
-     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+     * individual properties
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("idp_metadata")
@@ -152,7 +156,8 @@ public class Two {
     }
 
     /**
-     * The domain of your organization. Sign in flows using an email with this domain, will use this SAML Connection.
+     * The domain of your organization. Sign in flows using an email with this domain, will use this SAML
+     * Connection.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
@@ -163,7 +168,8 @@ public class Two {
     }
 
     /**
-     * The domains of your organization. Sign in flows using an email with one of these domains, will use this SAML Connection.
+     * The domains of your organization. Sign in flows using an email with one of these domains, will use
+     * this SAML Connection.
      */
     @JsonIgnore
     public List<String> domains() {
@@ -203,7 +209,8 @@ public class Two {
     }
 
     /**
-     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties
+     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+     * individual properties
      */
     @JsonIgnore
     public JsonNullable<String> idpMetadataUrl() {
@@ -211,7 +218,8 @@ public class Two {
     }
 
     /**
-     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+     * individual properties
      */
     @JsonIgnore
     public JsonNullable<String> idpMetadata() {
@@ -250,7 +258,8 @@ public class Two {
     }
 
     /**
-     * The domain of your organization. Sign in flows using an email with this domain, will use this SAML Connection.
+     * The domain of your organization. Sign in flows using an email with this domain, will use this SAML
+     * Connection.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
@@ -263,7 +272,8 @@ public class Two {
 
 
     /**
-     * The domain of your organization. Sign in flows using an email with this domain, will use this SAML Connection.
+     * The domain of your organization. Sign in flows using an email with this domain, will use this SAML
+     * Connection.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
@@ -275,7 +285,8 @@ public class Two {
     }
 
     /**
-     * The domains of your organization. Sign in flows using an email with one of these domains, will use this SAML Connection.
+     * The domains of your organization. Sign in flows using an email with one of these domains, will use
+     * this SAML Connection.
      */
     public Two withDomains(List<String> domains) {
         Utils.checkNotNull(domains, "domains");
@@ -347,7 +358,8 @@ public class Two {
     }
 
     /**
-     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties
+     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+     * individual properties
      */
     public Two withIdpMetadataUrl(String idpMetadataUrl) {
         Utils.checkNotNull(idpMetadataUrl, "idpMetadataUrl");
@@ -356,7 +368,8 @@ public class Two {
     }
 
     /**
-     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties
+     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+     * individual properties
      */
     public Two withIdpMetadataUrl(JsonNullable<String> idpMetadataUrl) {
         Utils.checkNotNull(idpMetadataUrl, "idpMetadataUrl");
@@ -365,7 +378,8 @@ public class Two {
     }
 
     /**
-     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+     * individual properties
      */
     public Two withIdpMetadata(String idpMetadata) {
         Utils.checkNotNull(idpMetadata, "idpMetadata");
@@ -374,7 +388,8 @@ public class Two {
     }
 
     /**
-     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+     * individual properties
      */
     public Two withIdpMetadata(JsonNullable<String> idpMetadata) {
         Utils.checkNotNull(idpMetadata, "idpMetadata");
@@ -508,7 +523,8 @@ public class Two {
 
 
         /**
-         * The domain of your organization. Sign in flows using an email with this domain, will use this SAML Connection.
+         * The domain of your organization. Sign in flows using an email with this domain, will use this SAML
+         * Connection.
          * 
          * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
          */
@@ -520,7 +536,8 @@ public class Two {
         }
 
         /**
-         * The domain of your organization. Sign in flows using an email with this domain, will use this SAML Connection.
+         * The domain of your organization. Sign in flows using an email with this domain, will use this SAML
+         * Connection.
          * 
          * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
          */
@@ -533,7 +550,8 @@ public class Two {
 
 
         /**
-         * The domains of your organization. Sign in flows using an email with one of these domains, will use this SAML Connection.
+         * The domains of your organization. Sign in flows using an email with one of these domains, will use
+         * this SAML Connection.
          */
         public Builder domains(List<String> domains) {
             Utils.checkNotNull(domains, "domains");
@@ -610,7 +628,8 @@ public class Two {
 
 
         /**
-         * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties
+         * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+         * individual properties
          */
         public Builder idpMetadataUrl(String idpMetadataUrl) {
             Utils.checkNotNull(idpMetadataUrl, "idpMetadataUrl");
@@ -619,7 +638,8 @@ public class Two {
         }
 
         /**
-         * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties
+         * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+         * individual properties
          */
         public Builder idpMetadataUrl(JsonNullable<String> idpMetadataUrl) {
             Utils.checkNotNull(idpMetadataUrl, "idpMetadataUrl");
@@ -629,7 +649,8 @@ public class Two {
 
 
         /**
-         * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+         * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+         * individual properties
          */
         public Builder idpMetadata(String idpMetadata) {
             Utils.checkNotNull(idpMetadata, "idpMetadata");
@@ -638,7 +659,8 @@ public class Two {
         }
 
         /**
-         * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+         * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+         * individual properties
          */
         public Builder idpMetadata(JsonNullable<String> idpMetadata) {
             Utils.checkNotNull(idpMetadata, "idpMetadata");

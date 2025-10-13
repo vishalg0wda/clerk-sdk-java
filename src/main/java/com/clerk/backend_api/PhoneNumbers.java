@@ -22,6 +22,7 @@ import com.clerk.backend_api.operations.CreatePhoneNumber;
 import com.clerk.backend_api.operations.DeletePhoneNumber;
 import com.clerk.backend_api.operations.GetPhoneNumber;
 import com.clerk.backend_api.operations.UpdatePhoneNumber;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.String;
@@ -29,6 +30,7 @@ import java.util.Optional;
 
 
 public class PhoneNumbers {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     PhoneNumbers(SDKConfiguration sdkConfiguration) {
@@ -70,7 +72,7 @@ public class PhoneNumbers {
      */
     public CreatePhoneNumberResponse create(Optional<? extends CreatePhoneNumberRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreatePhoneNumberRequestBody>, CreatePhoneNumberResponse> operation
-              = new CreatePhoneNumber.Sync(sdkConfiguration, options);
+              = new CreatePhoneNumber.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -115,7 +117,7 @@ public class PhoneNumbers {
                 .phoneNumberId(phoneNumberId)
                 .build();
         RequestOperation<GetPhoneNumberRequest, GetPhoneNumberResponse> operation
-              = new GetPhoneNumber.Sync(sdkConfiguration, options);
+              = new GetPhoneNumber.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -160,7 +162,7 @@ public class PhoneNumbers {
                 .phoneNumberId(phoneNumberId)
                 .build();
         RequestOperation<DeletePhoneNumberRequest, DeletePhoneNumberResponse> operation
-              = new DeletePhoneNumber.Sync(sdkConfiguration, options);
+              = new DeletePhoneNumber.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -209,7 +211,7 @@ public class PhoneNumbers {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdatePhoneNumberRequest, UpdatePhoneNumberResponse> operation
-              = new UpdatePhoneNumber.Sync(sdkConfiguration, options);
+              = new UpdatePhoneNumber.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

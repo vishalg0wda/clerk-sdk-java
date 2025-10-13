@@ -27,6 +27,10 @@ import com.clerk.backend_api.models.operations.GetMachineSecretKeyResponse;
 import com.clerk.backend_api.models.operations.ListMachinesRequest;
 import com.clerk.backend_api.models.operations.ListMachinesRequestBuilder;
 import com.clerk.backend_api.models.operations.ListMachinesResponse;
+import com.clerk.backend_api.models.operations.RotateMachineSecretKeyRequest;
+import com.clerk.backend_api.models.operations.RotateMachineSecretKeyRequestBody;
+import com.clerk.backend_api.models.operations.RotateMachineSecretKeyRequestBuilder;
+import com.clerk.backend_api.models.operations.RotateMachineSecretKeyResponse;
 import com.clerk.backend_api.models.operations.UpdateMachineRequest;
 import com.clerk.backend_api.models.operations.UpdateMachineRequestBody;
 import com.clerk.backend_api.models.operations.UpdateMachineRequestBuilder;
@@ -38,7 +42,9 @@ import com.clerk.backend_api.operations.DeleteMachineScope;
 import com.clerk.backend_api.operations.GetMachine;
 import com.clerk.backend_api.operations.GetMachineSecretKey;
 import com.clerk.backend_api.operations.ListMachines;
+import com.clerk.backend_api.operations.RotateMachineSecretKey;
 import com.clerk.backend_api.operations.UpdateMachine;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.Long;
@@ -47,6 +53,7 @@ import java.util.Optional;
 
 
 public class Machines {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     Machines(SDKConfiguration sdkConfiguration) {
@@ -117,7 +124,7 @@ public class Machines {
                 .orderBy(orderBy)
                 .build();
         RequestOperation<ListMachinesRequest, ListMachinesResponse> operation
-              = new ListMachines.Sync(sdkConfiguration, options);
+              = new ListMachines.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -156,7 +163,7 @@ public class Machines {
      */
     public CreateMachineResponse create(Optional<? extends CreateMachineRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateMachineRequestBody>, CreateMachineResponse> operation
-              = new CreateMachine.Sync(sdkConfiguration, options);
+              = new CreateMachine.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -201,7 +208,7 @@ public class Machines {
                 .machineId(machineId)
                 .build();
         RequestOperation<GetMachineRequest, GetMachineResponse> operation
-              = new GetMachine.Sync(sdkConfiguration, options);
+              = new GetMachine.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -253,7 +260,7 @@ public class Machines {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateMachineRequest, UpdateMachineResponse> operation
-              = new UpdateMachine.Sync(sdkConfiguration, options);
+              = new UpdateMachine.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -298,7 +305,7 @@ public class Machines {
                 .machineId(machineId)
                 .build();
         RequestOperation<DeleteMachineRequest, DeleteMachineResponse> operation
-              = new DeleteMachine.Sync(sdkConfiguration, options);
+              = new DeleteMachine.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -343,7 +350,66 @@ public class Machines {
                 .machineId(machineId)
                 .build();
         RequestOperation<GetMachineSecretKeyRequest, GetMachineSecretKeyResponse> operation
-              = new GetMachineSecretKey.Sync(sdkConfiguration, options);
+              = new GetMachineSecretKey.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Rotate a machine's secret key
+     * 
+     * <p>Rotates the machine's secret key.
+     * When the secret key is rotated, make sure to update it in your machine/application.
+     * The previous secret key will remain valid for the duration specified by the previous_token_ttl
+     * parameter.
+     * 
+     * @return The call builder
+     */
+    public RotateMachineSecretKeyRequestBuilder rotateSecretKey() {
+        return new RotateMachineSecretKeyRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Rotate a machine's secret key
+     * 
+     * <p>Rotates the machine's secret key.
+     * When the secret key is rotated, make sure to update it in your machine/application.
+     * The previous secret key will remain valid for the duration specified by the previous_token_ttl
+     * parameter.
+     * 
+     * @param machineId The ID of the machine to rotate the secret key for
+     * @param requestBody 
+     * @return The response from the API call
+     * @throws Exception if the API call fails
+     */
+    public RotateMachineSecretKeyResponse rotateSecretKey(String machineId, RotateMachineSecretKeyRequestBody requestBody) throws Exception {
+        return rotateSecretKey(machineId, requestBody, Optional.empty());
+    }
+
+    /**
+     * Rotate a machine's secret key
+     * 
+     * <p>Rotates the machine's secret key.
+     * When the secret key is rotated, make sure to update it in your machine/application.
+     * The previous secret key will remain valid for the duration specified by the previous_token_ttl
+     * parameter.
+     * 
+     * @param machineId The ID of the machine to rotate the secret key for
+     * @param requestBody 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws Exception if the API call fails
+     */
+    public RotateMachineSecretKeyResponse rotateSecretKey(
+            String machineId, RotateMachineSecretKeyRequestBody requestBody,
+            Optional<Options> options) throws Exception {
+        RotateMachineSecretKeyRequest request =
+            RotateMachineSecretKeyRequest
+                .builder()
+                .machineId(machineId)
+                .requestBody(requestBody)
+                .build();
+        RequestOperation<RotateMachineSecretKeyRequest, RotateMachineSecretKeyResponse> operation
+              = new RotateMachineSecretKey.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -395,7 +461,7 @@ public class Machines {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<CreateMachineScopeRequest, CreateMachineScopeResponse> operation
-              = new CreateMachineScope.Sync(sdkConfiguration, options);
+              = new CreateMachineScope.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -445,7 +511,7 @@ public class Machines {
                 .otherMachineId(otherMachineId)
                 .build();
         RequestOperation<DeleteMachineScopeRequest, DeleteMachineScopeResponse> operation
-              = new DeleteMachineScope.Sync(sdkConfiguration, options);
+              = new DeleteMachineScope.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

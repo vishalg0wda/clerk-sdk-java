@@ -21,6 +21,7 @@ import com.clerk.backend_api.operations.CreateRedirectURL;
 import com.clerk.backend_api.operations.DeleteRedirectURL;
 import com.clerk.backend_api.operations.GetRedirectURL;
 import com.clerk.backend_api.operations.ListRedirectURLs;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Boolean;
 import java.lang.Exception;
@@ -30,6 +31,7 @@ import java.util.Optional;
 
 
 public class RedirectUrls {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     RedirectUrls(SDKConfiguration sdkConfiguration) {
@@ -88,7 +90,7 @@ public class RedirectUrls {
                 .offset(offset)
                 .build();
         RequestOperation<ListRedirectURLsRequest, ListRedirectURLsResponse> operation
-              = new ListRedirectURLs.Sync(sdkConfiguration, options);
+              = new ListRedirectURLs.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -127,7 +129,7 @@ public class RedirectUrls {
      */
     public CreateRedirectURLResponse create(Optional<? extends CreateRedirectURLRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateRedirectURLRequestBody>, CreateRedirectURLResponse> operation
-              = new CreateRedirectURL.Sync(sdkConfiguration, options);
+              = new CreateRedirectURL.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -172,7 +174,7 @@ public class RedirectUrls {
                 .id(id)
                 .build();
         RequestOperation<GetRedirectURLRequest, GetRedirectURLResponse> operation
-              = new GetRedirectURL.Sync(sdkConfiguration, options);
+              = new GetRedirectURL.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -217,7 +219,7 @@ public class RedirectUrls {
                 .id(id)
                 .build();
         RequestOperation<DeleteRedirectURLRequest, DeleteRedirectURLResponse> operation
-              = new DeleteRedirectURL.Sync(sdkConfiguration, options);
+              = new DeleteRedirectURL.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

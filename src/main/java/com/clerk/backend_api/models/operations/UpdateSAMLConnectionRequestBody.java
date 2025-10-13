@@ -65,14 +65,16 @@ public class UpdateSAMLConnectionRequestBody {
     private JsonNullable<String> idpCertificate;
 
     /**
-     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties and replaces them
+     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+     * individual properties and replaces them
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("idp_metadata_url")
     private JsonNullable<String> idpMetadataUrl;
 
     /**
-     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+     * individual properties
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("idp_metadata")
@@ -237,7 +239,8 @@ public class UpdateSAMLConnectionRequestBody {
     }
 
     /**
-     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties and replaces them
+     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+     * individual properties and replaces them
      */
     @JsonIgnore
     public JsonNullable<String> idpMetadataUrl() {
@@ -245,7 +248,8 @@ public class UpdateSAMLConnectionRequestBody {
     }
 
     /**
-     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+     * individual properties
      */
     @JsonIgnore
     public JsonNullable<String> idpMetadata() {
@@ -429,7 +433,8 @@ public class UpdateSAMLConnectionRequestBody {
     }
 
     /**
-     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties and replaces them
+     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+     * individual properties and replaces them
      */
     public UpdateSAMLConnectionRequestBody withIdpMetadataUrl(String idpMetadataUrl) {
         Utils.checkNotNull(idpMetadataUrl, "idpMetadataUrl");
@@ -438,7 +443,8 @@ public class UpdateSAMLConnectionRequestBody {
     }
 
     /**
-     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties and replaces them
+     * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+     * individual properties and replaces them
      */
     public UpdateSAMLConnectionRequestBody withIdpMetadataUrl(JsonNullable<String> idpMetadataUrl) {
         Utils.checkNotNull(idpMetadataUrl, "idpMetadataUrl");
@@ -447,7 +453,8 @@ public class UpdateSAMLConnectionRequestBody {
     }
 
     /**
-     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+     * individual properties
      */
     public UpdateSAMLConnectionRequestBody withIdpMetadata(String idpMetadata) {
         Utils.checkNotNull(idpMetadata, "idpMetadata");
@@ -456,7 +463,8 @@ public class UpdateSAMLConnectionRequestBody {
     }
 
     /**
-     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+     * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+     * individual properties
      */
     public UpdateSAMLConnectionRequestBody withIdpMetadata(JsonNullable<String> idpMetadata) {
         Utils.checkNotNull(idpMetadata, "idpMetadata");
@@ -807,7 +815,8 @@ public class UpdateSAMLConnectionRequestBody {
 
 
         /**
-         * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties and replaces them
+         * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+         * individual properties and replaces them
          */
         public Builder idpMetadataUrl(String idpMetadataUrl) {
             Utils.checkNotNull(idpMetadataUrl, "idpMetadataUrl");
@@ -816,7 +825,8 @@ public class UpdateSAMLConnectionRequestBody {
         }
 
         /**
-         * The URL which serves the IdP metadata. If present, it takes priority over the corresponding individual properties and replaces them
+         * The URL which serves the IdP metadata. If present, it takes priority over the corresponding
+         * individual properties and replaces them
          */
         public Builder idpMetadataUrl(JsonNullable<String> idpMetadataUrl) {
             Utils.checkNotNull(idpMetadataUrl, "idpMetadataUrl");
@@ -826,7 +836,8 @@ public class UpdateSAMLConnectionRequestBody {
 
 
         /**
-         * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+         * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+         * individual properties
          */
         public Builder idpMetadata(String idpMetadata) {
             Utils.checkNotNull(idpMetadata, "idpMetadata");
@@ -835,7 +846,8 @@ public class UpdateSAMLConnectionRequestBody {
         }
 
         /**
-         * The XML content of the IdP metadata file. If present, it takes priority over the corresponding individual properties
+         * The XML content of the IdP metadata file. If present, it takes priority over the corresponding
+         * individual properties
          */
         public Builder idpMetadata(JsonNullable<String> idpMetadata) {
             Utils.checkNotNull(idpMetadata, "idpMetadata");

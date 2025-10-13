@@ -30,6 +30,7 @@ import com.clerk.backend_api.operations.GetOAuthApplication;
 import com.clerk.backend_api.operations.ListOAuthApplications;
 import com.clerk.backend_api.operations.RotateOAuthApplicationSecret;
 import com.clerk.backend_api.operations.UpdateOAuthApplication;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.Long;
@@ -38,6 +39,7 @@ import java.util.Optional;
 
 
 public class OauthApplications {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     OauthApplications(SDKConfiguration sdkConfiguration) {
@@ -111,7 +113,7 @@ public class OauthApplications {
                 .nameQuery(nameQuery)
                 .build();
         RequestOperation<ListOAuthApplicationsRequest, ListOAuthApplicationsResponse> operation
-              = new ListOAuthApplications.Sync(sdkConfiguration, options);
+              = new ListOAuthApplications.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -156,7 +158,7 @@ public class OauthApplications {
      */
     public CreateOAuthApplicationResponse create(Optional<? extends CreateOAuthApplicationRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateOAuthApplicationRequestBody>, CreateOAuthApplicationResponse> operation
-              = new CreateOAuthApplication.Sync(sdkConfiguration, options);
+              = new CreateOAuthApplication.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -201,7 +203,7 @@ public class OauthApplications {
                 .oauthApplicationId(oauthApplicationId)
                 .build();
         RequestOperation<GetOAuthApplicationRequest, GetOAuthApplicationResponse> operation
-              = new GetOAuthApplication.Sync(sdkConfiguration, options);
+              = new GetOAuthApplication.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -251,7 +253,7 @@ public class OauthApplications {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<UpdateOAuthApplicationRequest, UpdateOAuthApplicationResponse> operation
-              = new UpdateOAuthApplication.Sync(sdkConfiguration, options);
+              = new UpdateOAuthApplication.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -299,7 +301,7 @@ public class OauthApplications {
                 .oauthApplicationId(oauthApplicationId)
                 .build();
         RequestOperation<DeleteOAuthApplicationRequest, DeleteOAuthApplicationResponse> operation
-              = new DeleteOAuthApplication.Sync(sdkConfiguration, options);
+              = new DeleteOAuthApplication.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -347,7 +349,7 @@ public class OauthApplications {
                 .oauthApplicationId(oauthApplicationId)
                 .build();
         RequestOperation<RotateOAuthApplicationSecretRequest, RotateOAuthApplicationSecretResponse> operation
-              = new RotateOAuthApplicationSecret.Sync(sdkConfiguration, options);
+              = new RotateOAuthApplicationSecret.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

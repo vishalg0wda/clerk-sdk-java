@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.DeleteAllowlistIdentifier;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -19,6 +20,7 @@ public class DeleteAllowlistIdentifierRequestBuilder {
     private String identifierId;
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public DeleteAllowlistIdentifierRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -56,7 +58,7 @@ public class DeleteAllowlistIdentifierRequestBuilder {
             .build());
 
         RequestOperation<DeleteAllowlistIdentifierRequest, DeleteAllowlistIdentifierResponse> operation
-              = new DeleteAllowlistIdentifier.Sync(sdkConfiguration, options);
+              = new DeleteAllowlistIdentifier.Sync(sdkConfiguration, options, _headers);
         DeleteAllowlistIdentifierRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

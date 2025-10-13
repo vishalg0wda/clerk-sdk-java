@@ -7,6 +7,7 @@ import static com.clerk.backend_api.operations.Operations.RequestlessOperation;
 
 import com.clerk.backend_api.SDKConfiguration;
 import com.clerk.backend_api.operations.CompleteAccountlessApplication;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import com.clerk.backend_api.utils.RetryConfig;
 import com.clerk.backend_api.utils.Utils;
@@ -17,6 +18,7 @@ public class CompleteAccountlessApplicationRequestBuilder {
 
     private Optional<RetryConfig> retryConfig = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
+    private final Headers _headers = new Headers(); 
 
     public CompleteAccountlessApplicationRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
@@ -40,7 +42,7 @@ public class CompleteAccountlessApplicationRequestBuilder {
             .build());
 
         RequestlessOperation<CompleteAccountlessApplicationResponse> operation
-            = new CompleteAccountlessApplication.Sync(sdkConfiguration, options);
+            = new CompleteAccountlessApplication.Sync(sdkConfiguration, options, _headers);
 
         return operation.handleResponse(operation.doRequest());
     }

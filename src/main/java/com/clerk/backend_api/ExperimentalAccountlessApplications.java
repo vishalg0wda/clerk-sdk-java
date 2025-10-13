@@ -11,12 +11,14 @@ import com.clerk.backend_api.models.operations.CreateAccountlessApplicationReque
 import com.clerk.backend_api.models.operations.CreateAccountlessApplicationResponse;
 import com.clerk.backend_api.operations.CompleteAccountlessApplication;
 import com.clerk.backend_api.operations.CreateAccountlessApplication;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.util.Optional;
 
 
 public class ExperimentalAccountlessApplications {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     ExperimentalAccountlessApplications(SDKConfiguration sdkConfiguration) {
@@ -57,7 +59,7 @@ public class ExperimentalAccountlessApplications {
      */
     public CreateAccountlessApplicationResponse create(Optional<Options> options) throws Exception {
         RequestlessOperation<CreateAccountlessApplicationResponse> operation
-            = new CreateAccountlessApplication.Sync(sdkConfiguration, options);
+            = new CreateAccountlessApplication.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest());
     }
 
@@ -95,7 +97,7 @@ public class ExperimentalAccountlessApplications {
      */
     public CompleteAccountlessApplicationResponse complete(Optional<Options> options) throws Exception {
         RequestlessOperation<CompleteAccountlessApplicationResponse> operation
-            = new CompleteAccountlessApplication.Sync(sdkConfiguration, options);
+            = new CompleteAccountlessApplication.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest());
     }
 

@@ -88,7 +88,8 @@ public class CreateUserRequestBody {
     private JsonNullable<String> password;
 
     /**
-     * In case you already have the password digests and not the passwords, you can use them for the newly created user via this property.
+     * In case you already have the password digests and not the passwords, you can use them for the newly
+     * created user via this property.
      * The digests should be generated with one of the supported algorithms.
      * The hashing algorithm can be specified using the `password_hasher` property.
      */
@@ -99,12 +100,19 @@ public class CreateUserRequestBody {
     /**
      * The hashing algorithm that was used to generate the password digest.
      * 
-     * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt), [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/), [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`, [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
-     * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`, [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
-     * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash), [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
-     * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
+     * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt),
+     * [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+     * [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`,
+     * [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+     * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`,
+     * [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
+     * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash),
+     * [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
+     * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the
+     * [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
      * 
-     * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
+     * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the
+     * [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("password_hasher")
@@ -121,15 +129,18 @@ public class CreateUserRequestBody {
 
     /**
      * When set to `true`, `password` is not required anymore when creating the user and can be omitted.
-     * This is useful when you are trying to create a user that doesn't have a password, in an instance that is using passwords.
-     * Please note that you cannot use this flag if password is the only way for a user to sign into your instance.
+     * This is useful when you are trying to create a user that doesn't have a password, in an instance
+     * that is using passwords.
+     * Please note that you cannot use this flag if password is the only way for a user to sign into your
+     * instance.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("skip_password_requirement")
     private JsonNullable<Boolean> skipPasswordRequirement;
 
     /**
-     * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly created user without the need to reset it.
+     * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly
+     * created user without the need to reset it.
      * Please note that currently the supported options are:
      * * Period: 30 seconds
      * * Code length: 6 digits
@@ -140,7 +151,8 @@ public class CreateUserRequestBody {
     private JsonNullable<String> totpSecret;
 
     /**
-     * If Backup Codes are configured on the instance, you can provide them to enable it on the newly created user without the need to reset them.
+     * If Backup Codes are configured on the instance, you can provide them to enable it on the newly
+     * created user without the need to reset them.
      * You must provide the backup codes in plain format or the corresponding bcrypt digest.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -177,7 +189,8 @@ public class CreateUserRequestBody {
     private JsonNullable<Boolean> deleteSelfEnabled;
 
     /**
-     * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format
+     * (e.g. `2012-10-20T07:15:20.902Z`).
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("legal_accepted_at")
@@ -206,7 +219,8 @@ public class CreateUserRequestBody {
     private JsonNullable<Long> createOrganizationsLimit;
 
     /**
-     * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339
+     * format (e.g. `2012-10-20T07:15:20.902Z`).
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("created_at")
@@ -373,7 +387,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * In case you already have the password digests and not the passwords, you can use them for the newly created user via this property.
+     * In case you already have the password digests and not the passwords, you can use them for the newly
+     * created user via this property.
      * The digests should be generated with one of the supported algorithms.
      * The hashing algorithm can be specified using the `password_hasher` property.
      */
@@ -385,12 +400,19 @@ public class CreateUserRequestBody {
     /**
      * The hashing algorithm that was used to generate the password digest.
      * 
-     * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt), [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/), [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`, [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
-     * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`, [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
-     * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash), [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
-     * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
+     * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt),
+     * [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+     * [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`,
+     * [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+     * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`,
+     * [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
+     * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash),
+     * [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
+     * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the
+     * [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
      * 
-     * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
+     * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the
+     * [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
      */
     @JsonIgnore
     public Optional<String> passwordHasher() {
@@ -409,8 +431,10 @@ public class CreateUserRequestBody {
 
     /**
      * When set to `true`, `password` is not required anymore when creating the user and can be omitted.
-     * This is useful when you are trying to create a user that doesn't have a password, in an instance that is using passwords.
-     * Please note that you cannot use this flag if password is the only way for a user to sign into your instance.
+     * This is useful when you are trying to create a user that doesn't have a password, in an instance
+     * that is using passwords.
+     * Please note that you cannot use this flag if password is the only way for a user to sign into your
+     * instance.
      */
     @JsonIgnore
     public JsonNullable<Boolean> skipPasswordRequirement() {
@@ -418,7 +442,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly created user without the need to reset it.
+     * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly
+     * created user without the need to reset it.
      * Please note that currently the supported options are:
      * * Period: 30 seconds
      * * Code length: 6 digits
@@ -430,7 +455,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * If Backup Codes are configured on the instance, you can provide them to enable it on the newly created user without the need to reset them.
+     * If Backup Codes are configured on the instance, you can provide them to enable it on the newly
+     * created user without the need to reset them.
      * You must provide the backup codes in plain format or the corresponding bcrypt digest.
      */
     @SuppressWarnings("unchecked")
@@ -476,7 +502,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format
+     * (e.g. `2012-10-20T07:15:20.902Z`).
      */
     @JsonIgnore
     public JsonNullable<String> legalAcceptedAt() {
@@ -509,7 +536,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339
+     * format (e.g. `2012-10-20T07:15:20.902Z`).
      */
     @JsonIgnore
     public JsonNullable<String> createdAt() {
@@ -687,7 +715,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * In case you already have the password digests and not the passwords, you can use them for the newly created user via this property.
+     * In case you already have the password digests and not the passwords, you can use them for the newly
+     * created user via this property.
      * The digests should be generated with one of the supported algorithms.
      * The hashing algorithm can be specified using the `password_hasher` property.
      */
@@ -698,7 +727,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * In case you already have the password digests and not the passwords, you can use them for the newly created user via this property.
+     * In case you already have the password digests and not the passwords, you can use them for the newly
+     * created user via this property.
      * The digests should be generated with one of the supported algorithms.
      * The hashing algorithm can be specified using the `password_hasher` property.
      */
@@ -711,12 +741,19 @@ public class CreateUserRequestBody {
     /**
      * The hashing algorithm that was used to generate the password digest.
      * 
-     * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt), [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/), [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`, [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
-     * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`, [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
-     * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash), [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
-     * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
+     * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt),
+     * [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+     * [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`,
+     * [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+     * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`,
+     * [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
+     * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash),
+     * [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
+     * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the
+     * [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
      * 
-     * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
+     * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the
+     * [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
      */
     public CreateUserRequestBody withPasswordHasher(String passwordHasher) {
         Utils.checkNotNull(passwordHasher, "passwordHasher");
@@ -728,12 +765,19 @@ public class CreateUserRequestBody {
     /**
      * The hashing algorithm that was used to generate the password digest.
      * 
-     * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt), [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/), [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`, [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
-     * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`, [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
-     * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash), [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
-     * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
+     * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt),
+     * [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+     * [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`,
+     * [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+     * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`,
+     * [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
+     * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash),
+     * [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
+     * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the
+     * [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
      * 
-     * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
+     * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the
+     * [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
      */
     public CreateUserRequestBody withPasswordHasher(Optional<String> passwordHasher) {
         Utils.checkNotNull(passwordHasher, "passwordHasher");
@@ -765,8 +809,10 @@ public class CreateUserRequestBody {
 
     /**
      * When set to `true`, `password` is not required anymore when creating the user and can be omitted.
-     * This is useful when you are trying to create a user that doesn't have a password, in an instance that is using passwords.
-     * Please note that you cannot use this flag if password is the only way for a user to sign into your instance.
+     * This is useful when you are trying to create a user that doesn't have a password, in an instance
+     * that is using passwords.
+     * Please note that you cannot use this flag if password is the only way for a user to sign into your
+     * instance.
      */
     public CreateUserRequestBody withSkipPasswordRequirement(boolean skipPasswordRequirement) {
         Utils.checkNotNull(skipPasswordRequirement, "skipPasswordRequirement");
@@ -776,8 +822,10 @@ public class CreateUserRequestBody {
 
     /**
      * When set to `true`, `password` is not required anymore when creating the user and can be omitted.
-     * This is useful when you are trying to create a user that doesn't have a password, in an instance that is using passwords.
-     * Please note that you cannot use this flag if password is the only way for a user to sign into your instance.
+     * This is useful when you are trying to create a user that doesn't have a password, in an instance
+     * that is using passwords.
+     * Please note that you cannot use this flag if password is the only way for a user to sign into your
+     * instance.
      */
     public CreateUserRequestBody withSkipPasswordRequirement(JsonNullable<Boolean> skipPasswordRequirement) {
         Utils.checkNotNull(skipPasswordRequirement, "skipPasswordRequirement");
@@ -786,7 +834,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly created user without the need to reset it.
+     * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly
+     * created user without the need to reset it.
      * Please note that currently the supported options are:
      * * Period: 30 seconds
      * * Code length: 6 digits
@@ -799,7 +848,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly created user without the need to reset it.
+     * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly
+     * created user without the need to reset it.
      * Please note that currently the supported options are:
      * * Period: 30 seconds
      * * Code length: 6 digits
@@ -812,7 +862,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * If Backup Codes are configured on the instance, you can provide them to enable it on the newly created user without the need to reset them.
+     * If Backup Codes are configured on the instance, you can provide them to enable it on the newly
+     * created user without the need to reset them.
      * You must provide the backup codes in plain format or the corresponding bcrypt digest.
      */
     public CreateUserRequestBody withBackupCodes(List<String> backupCodes) {
@@ -823,7 +874,8 @@ public class CreateUserRequestBody {
 
 
     /**
-     * If Backup Codes are configured on the instance, you can provide them to enable it on the newly created user without the need to reset them.
+     * If Backup Codes are configured on the instance, you can provide them to enable it on the newly
+     * created user without the need to reset them.
      * You must provide the backup codes in plain format or the corresponding bcrypt digest.
      */
     public CreateUserRequestBody withBackupCodes(Optional<? extends List<String>> backupCodes) {
@@ -910,7 +962,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format
+     * (e.g. `2012-10-20T07:15:20.902Z`).
      */
     public CreateUserRequestBody withLegalAcceptedAt(String legalAcceptedAt) {
         Utils.checkNotNull(legalAcceptedAt, "legalAcceptedAt");
@@ -919,7 +972,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format
+     * (e.g. `2012-10-20T07:15:20.902Z`).
      */
     public CreateUserRequestBody withLegalAcceptedAt(JsonNullable<String> legalAcceptedAt) {
         Utils.checkNotNull(legalAcceptedAt, "legalAcceptedAt");
@@ -984,7 +1038,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339
+     * format (e.g. `2012-10-20T07:15:20.902Z`).
      */
     public CreateUserRequestBody withCreatedAt(String createdAt) {
         Utils.checkNotNull(createdAt, "createdAt");
@@ -993,7 +1048,8 @@ public class CreateUserRequestBody {
     }
 
     /**
-     * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+     * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339
+     * format (e.g. `2012-10-20T07:15:20.902Z`).
      */
     public CreateUserRequestBody withCreatedAt(JsonNullable<String> createdAt) {
         Utils.checkNotNull(createdAt, "createdAt");
@@ -1302,7 +1358,8 @@ public class CreateUserRequestBody {
 
 
         /**
-         * In case you already have the password digests and not the passwords, you can use them for the newly created user via this property.
+         * In case you already have the password digests and not the passwords, you can use them for the newly
+         * created user via this property.
          * The digests should be generated with one of the supported algorithms.
          * The hashing algorithm can be specified using the `password_hasher` property.
          */
@@ -1313,7 +1370,8 @@ public class CreateUserRequestBody {
         }
 
         /**
-         * In case you already have the password digests and not the passwords, you can use them for the newly created user via this property.
+         * In case you already have the password digests and not the passwords, you can use them for the newly
+         * created user via this property.
          * The digests should be generated with one of the supported algorithms.
          * The hashing algorithm can be specified using the `password_hasher` property.
          */
@@ -1327,12 +1385,19 @@ public class CreateUserRequestBody {
         /**
          * The hashing algorithm that was used to generate the password digest.
          * 
-         * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt), [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/), [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`, [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
-         * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`, [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
-         * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash), [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
-         * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
+         * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt),
+         * [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+         * [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`,
+         * [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+         * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`,
+         * [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
+         * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash),
+         * [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
+         * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the
+         * [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
          * 
-         * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
+         * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the
+         * [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
          */
         public Builder passwordHasher(String passwordHasher) {
             Utils.checkNotNull(passwordHasher, "passwordHasher");
@@ -1343,12 +1408,19 @@ public class CreateUserRequestBody {
         /**
          * The hashing algorithm that was used to generate the password digest.
          * 
-         * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt), [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/), [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`, [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
-         * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`, [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
-         * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash), [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
-         * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
+         * <p>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt),
+         * [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+         * [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`,
+         * [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),
+         * [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`,
+         * [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),
+         * [`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash),
+         * [`sha256`](https://en.wikipedia.org/wiki/SHA-2),
+         * [`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html) and the
+         * [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`.
          * 
-         * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
+         * <p>Each of the supported hashers expects the incoming digest to be in a particular format. See the
+         * [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.
          */
         public Builder passwordHasher(Optional<String> passwordHasher) {
             Utils.checkNotNull(passwordHasher, "passwordHasher");
@@ -1382,8 +1454,10 @@ public class CreateUserRequestBody {
 
         /**
          * When set to `true`, `password` is not required anymore when creating the user and can be omitted.
-         * This is useful when you are trying to create a user that doesn't have a password, in an instance that is using passwords.
-         * Please note that you cannot use this flag if password is the only way for a user to sign into your instance.
+         * This is useful when you are trying to create a user that doesn't have a password, in an instance
+         * that is using passwords.
+         * Please note that you cannot use this flag if password is the only way for a user to sign into your
+         * instance.
          */
         public Builder skipPasswordRequirement(boolean skipPasswordRequirement) {
             Utils.checkNotNull(skipPasswordRequirement, "skipPasswordRequirement");
@@ -1393,8 +1467,10 @@ public class CreateUserRequestBody {
 
         /**
          * When set to `true`, `password` is not required anymore when creating the user and can be omitted.
-         * This is useful when you are trying to create a user that doesn't have a password, in an instance that is using passwords.
-         * Please note that you cannot use this flag if password is the only way for a user to sign into your instance.
+         * This is useful when you are trying to create a user that doesn't have a password, in an instance
+         * that is using passwords.
+         * Please note that you cannot use this flag if password is the only way for a user to sign into your
+         * instance.
          */
         public Builder skipPasswordRequirement(JsonNullable<Boolean> skipPasswordRequirement) {
             Utils.checkNotNull(skipPasswordRequirement, "skipPasswordRequirement");
@@ -1404,7 +1480,8 @@ public class CreateUserRequestBody {
 
 
         /**
-         * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly created user without the need to reset it.
+         * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly
+         * created user without the need to reset it.
          * Please note that currently the supported options are:
          * * Period: 30 seconds
          * * Code length: 6 digits
@@ -1417,7 +1494,8 @@ public class CreateUserRequestBody {
         }
 
         /**
-         * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly created user without the need to reset it.
+         * In case TOTP is configured on the instance, you can provide the secret to enable it on the newly
+         * created user without the need to reset it.
          * Please note that currently the supported options are:
          * * Period: 30 seconds
          * * Code length: 6 digits
@@ -1431,7 +1509,8 @@ public class CreateUserRequestBody {
 
 
         /**
-         * If Backup Codes are configured on the instance, you can provide them to enable it on the newly created user without the need to reset them.
+         * If Backup Codes are configured on the instance, you can provide them to enable it on the newly
+         * created user without the need to reset them.
          * You must provide the backup codes in plain format or the corresponding bcrypt digest.
          */
         public Builder backupCodes(List<String> backupCodes) {
@@ -1441,7 +1520,8 @@ public class CreateUserRequestBody {
         }
 
         /**
-         * If Backup Codes are configured on the instance, you can provide them to enable it on the newly created user without the need to reset them.
+         * If Backup Codes are configured on the instance, you can provide them to enable it on the newly
+         * created user without the need to reset them.
          * You must provide the backup codes in plain format or the corresponding bcrypt digest.
          */
         public Builder backupCodes(Optional<? extends List<String>> backupCodes) {
@@ -1530,7 +1610,8 @@ public class CreateUserRequestBody {
 
 
         /**
-         * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+         * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format
+         * (e.g. `2012-10-20T07:15:20.902Z`).
          */
         public Builder legalAcceptedAt(String legalAcceptedAt) {
             Utils.checkNotNull(legalAcceptedAt, "legalAcceptedAt");
@@ -1539,7 +1620,8 @@ public class CreateUserRequestBody {
         }
 
         /**
-         * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+         * A custom timestamp denoting _when_ the user accepted legal requirements, specified in RFC3339 format
+         * (e.g. `2012-10-20T07:15:20.902Z`).
          */
         public Builder legalAcceptedAt(JsonNullable<String> legalAcceptedAt) {
             Utils.checkNotNull(legalAcceptedAt, "legalAcceptedAt");
@@ -1608,7 +1690,8 @@ public class CreateUserRequestBody {
 
 
         /**
-         * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+         * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339
+         * format (e.g. `2012-10-20T07:15:20.902Z`).
          */
         public Builder createdAt(String createdAt) {
             Utils.checkNotNull(createdAt, "createdAt");
@@ -1617,7 +1700,8 @@ public class CreateUserRequestBody {
         }
 
         /**
-         * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).
+         * A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339
+         * format (e.g. `2012-10-20T07:15:20.902Z`).
          */
         public Builder createdAt(JsonNullable<String> createdAt) {
             Utils.checkNotNull(createdAt, "createdAt");

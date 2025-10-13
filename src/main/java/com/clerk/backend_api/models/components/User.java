@@ -137,14 +137,16 @@ public class User {
     private boolean backupCodeEnabled;
 
     /**
-     * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not nullified if MFA is disabled.
+     * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not
+     * nullified if MFA is disabled.
      */
     @JsonInclude(Include.ALWAYS)
     @JsonProperty("mfa_enabled_at")
     private Optional<Long> mfaEnabledAt;
 
     /**
-     * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is not nullified if MFA is enabled again.
+     * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is
+     * not nullified if MFA is enabled again.
      */
     @JsonInclude(Include.ALWAYS)
     @JsonProperty("mfa_disabled_at")
@@ -178,14 +180,17 @@ public class User {
     private boolean locked;
 
     /**
-     * The number of seconds remaining until the lockout period expires for a locked user. A null value for a locked user indicates that lockout never expires.
+     * The number of seconds remaining until the lockout period expires for a locked user. A null value for
+     * a locked user indicates that lockout never expires.
      */
     @JsonInclude(Include.ALWAYS)
     @JsonProperty("lockout_expires_in_seconds")
     private Optional<Long> lockoutExpiresInSeconds;
 
     /**
-     * The number of verification attempts remaining until the user is locked. Null if account lockout is not enabled. Note: if a user is locked explicitly via the Backend API, they may still have verification attempts remaining.
+     * The number of verification attempts remaining until the user is locked. Null if account lockout is
+     * not enabled. Note: if a user is locked explicitly via the Backend API, they may still have
+     * verification attempts remaining.
      */
     @JsonInclude(Include.ALWAYS)
     @JsonProperty("verification_attempts_remaining")
@@ -520,7 +525,8 @@ public class User {
     }
 
     /**
-     * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not nullified if MFA is disabled.
+     * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not
+     * nullified if MFA is disabled.
      */
     @JsonIgnore
     public Optional<Long> mfaEnabledAt() {
@@ -528,7 +534,8 @@ public class User {
     }
 
     /**
-     * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is not nullified if MFA is enabled again.
+     * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is
+     * not nullified if MFA is enabled again.
      */
     @JsonIgnore
     public Optional<Long> mfaDisabledAt() {
@@ -570,7 +577,8 @@ public class User {
     }
 
     /**
-     * The number of seconds remaining until the lockout period expires for a locked user. A null value for a locked user indicates that lockout never expires.
+     * The number of seconds remaining until the lockout period expires for a locked user. A null value for
+     * a locked user indicates that lockout never expires.
      */
     @JsonIgnore
     public Optional<Long> lockoutExpiresInSeconds() {
@@ -578,7 +586,9 @@ public class User {
     }
 
     /**
-     * The number of verification attempts remaining until the user is locked. Null if account lockout is not enabled. Note: if a user is locked explicitly via the Backend API, they may still have verification attempts remaining.
+     * The number of verification attempts remaining until the user is locked. Null if account lockout is
+     * not enabled. Note: if a user is locked explicitly via the Backend API, they may still have
+     * verification attempts remaining.
      */
     @JsonIgnore
     public Optional<Long> verificationAttemptsRemaining() {
@@ -874,7 +884,8 @@ public class User {
     }
 
     /**
-     * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not nullified if MFA is disabled.
+     * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not
+     * nullified if MFA is disabled.
      */
     public User withMfaEnabledAt(long mfaEnabledAt) {
         Utils.checkNotNull(mfaEnabledAt, "mfaEnabledAt");
@@ -884,7 +895,8 @@ public class User {
 
 
     /**
-     * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not nullified if MFA is disabled.
+     * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not
+     * nullified if MFA is disabled.
      */
     public User withMfaEnabledAt(Optional<Long> mfaEnabledAt) {
         Utils.checkNotNull(mfaEnabledAt, "mfaEnabledAt");
@@ -893,7 +905,8 @@ public class User {
     }
 
     /**
-     * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is not nullified if MFA is enabled again.
+     * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is
+     * not nullified if MFA is enabled again.
      */
     public User withMfaDisabledAt(long mfaDisabledAt) {
         Utils.checkNotNull(mfaDisabledAt, "mfaDisabledAt");
@@ -903,7 +916,8 @@ public class User {
 
 
     /**
-     * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is not nullified if MFA is enabled again.
+     * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is
+     * not nullified if MFA is enabled again.
      */
     public User withMfaDisabledAt(Optional<Long> mfaDisabledAt) {
         Utils.checkNotNull(mfaDisabledAt, "mfaDisabledAt");
@@ -961,7 +975,8 @@ public class User {
     }
 
     /**
-     * The number of seconds remaining until the lockout period expires for a locked user. A null value for a locked user indicates that lockout never expires.
+     * The number of seconds remaining until the lockout period expires for a locked user. A null value for
+     * a locked user indicates that lockout never expires.
      */
     public User withLockoutExpiresInSeconds(long lockoutExpiresInSeconds) {
         Utils.checkNotNull(lockoutExpiresInSeconds, "lockoutExpiresInSeconds");
@@ -971,7 +986,8 @@ public class User {
 
 
     /**
-     * The number of seconds remaining until the lockout period expires for a locked user. A null value for a locked user indicates that lockout never expires.
+     * The number of seconds remaining until the lockout period expires for a locked user. A null value for
+     * a locked user indicates that lockout never expires.
      */
     public User withLockoutExpiresInSeconds(Optional<Long> lockoutExpiresInSeconds) {
         Utils.checkNotNull(lockoutExpiresInSeconds, "lockoutExpiresInSeconds");
@@ -980,7 +996,9 @@ public class User {
     }
 
     /**
-     * The number of verification attempts remaining until the user is locked. Null if account lockout is not enabled. Note: if a user is locked explicitly via the Backend API, they may still have verification attempts remaining.
+     * The number of verification attempts remaining until the user is locked. Null if account lockout is
+     * not enabled. Note: if a user is locked explicitly via the Backend API, they may still have
+     * verification attempts remaining.
      */
     public User withVerificationAttemptsRemaining(long verificationAttemptsRemaining) {
         Utils.checkNotNull(verificationAttemptsRemaining, "verificationAttemptsRemaining");
@@ -990,7 +1008,9 @@ public class User {
 
 
     /**
-     * The number of verification attempts remaining until the user is locked. Null if account lockout is not enabled. Note: if a user is locked explicitly via the Backend API, they may still have verification attempts remaining.
+     * The number of verification attempts remaining until the user is locked. Null if account lockout is
+     * not enabled. Note: if a user is locked explicitly via the Backend API, they may still have
+     * verification attempts remaining.
      */
     public User withVerificationAttemptsRemaining(Optional<Long> verificationAttemptsRemaining) {
         Utils.checkNotNull(verificationAttemptsRemaining, "verificationAttemptsRemaining");
@@ -1531,7 +1551,8 @@ public class User {
 
 
         /**
-         * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not nullified if MFA is disabled.
+         * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not
+         * nullified if MFA is disabled.
          */
         public Builder mfaEnabledAt(long mfaEnabledAt) {
             Utils.checkNotNull(mfaEnabledAt, "mfaEnabledAt");
@@ -1540,7 +1561,8 @@ public class User {
         }
 
         /**
-         * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not nullified if MFA is disabled.
+         * Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not
+         * nullified if MFA is disabled.
          */
         public Builder mfaEnabledAt(Optional<Long> mfaEnabledAt) {
             Utils.checkNotNull(mfaEnabledAt, "mfaEnabledAt");
@@ -1550,7 +1572,8 @@ public class User {
 
 
         /**
-         * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is not nullified if MFA is enabled again.
+         * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is
+         * not nullified if MFA is enabled again.
          */
         public Builder mfaDisabledAt(long mfaDisabledAt) {
             Utils.checkNotNull(mfaDisabledAt, "mfaDisabledAt");
@@ -1559,7 +1582,8 @@ public class User {
         }
 
         /**
-         * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is not nullified if MFA is enabled again.
+         * Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is
+         * not nullified if MFA is enabled again.
          */
         public Builder mfaDisabledAt(Optional<Long> mfaDisabledAt) {
             Utils.checkNotNull(mfaDisabledAt, "mfaDisabledAt");
@@ -1622,7 +1646,8 @@ public class User {
 
 
         /**
-         * The number of seconds remaining until the lockout period expires for a locked user. A null value for a locked user indicates that lockout never expires.
+         * The number of seconds remaining until the lockout period expires for a locked user. A null value for
+         * a locked user indicates that lockout never expires.
          */
         public Builder lockoutExpiresInSeconds(long lockoutExpiresInSeconds) {
             Utils.checkNotNull(lockoutExpiresInSeconds, "lockoutExpiresInSeconds");
@@ -1631,7 +1656,8 @@ public class User {
         }
 
         /**
-         * The number of seconds remaining until the lockout period expires for a locked user. A null value for a locked user indicates that lockout never expires.
+         * The number of seconds remaining until the lockout period expires for a locked user. A null value for
+         * a locked user indicates that lockout never expires.
          */
         public Builder lockoutExpiresInSeconds(Optional<Long> lockoutExpiresInSeconds) {
             Utils.checkNotNull(lockoutExpiresInSeconds, "lockoutExpiresInSeconds");
@@ -1641,7 +1667,9 @@ public class User {
 
 
         /**
-         * The number of verification attempts remaining until the user is locked. Null if account lockout is not enabled. Note: if a user is locked explicitly via the Backend API, they may still have verification attempts remaining.
+         * The number of verification attempts remaining until the user is locked. Null if account lockout is
+         * not enabled. Note: if a user is locked explicitly via the Backend API, they may still have
+         * verification attempts remaining.
          */
         public Builder verificationAttemptsRemaining(long verificationAttemptsRemaining) {
             Utils.checkNotNull(verificationAttemptsRemaining, "verificationAttemptsRemaining");
@@ -1650,7 +1678,9 @@ public class User {
         }
 
         /**
-         * The number of verification attempts remaining until the user is locked. Null if account lockout is not enabled. Note: if a user is locked explicitly via the Backend API, they may still have verification attempts remaining.
+         * The number of verification attempts remaining until the user is locked. Null if account lockout is
+         * not enabled. Note: if a user is locked explicitly via the Backend API, they may still have
+         * verification attempts remaining.
          */
         public Builder verificationAttemptsRemaining(Optional<Long> verificationAttemptsRemaining) {
             Utils.checkNotNull(verificationAttemptsRemaining, "verificationAttemptsRemaining");

@@ -36,6 +36,7 @@ import com.clerk.backend_api.operations.GetSession;
 import com.clerk.backend_api.operations.GetSessionList;
 import com.clerk.backend_api.operations.RefreshSession;
 import com.clerk.backend_api.operations.RevokeSession;
+import com.clerk.backend_api.utils.Headers;
 import com.clerk.backend_api.utils.Options;
 import java.lang.Exception;
 import java.lang.String;
@@ -43,6 +44,7 @@ import java.util.Optional;
 
 
 public class Sessions {
+    private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
 
     Sessions(SDKConfiguration sdkConfiguration) {
@@ -94,7 +96,7 @@ public class Sessions {
      */
     public GetSessionListResponse list(GetSessionListRequest request, Optional<Options> options) throws Exception {
         RequestOperation<GetSessionListRequest, GetSessionListResponse> operation
-              = new GetSessionList.Sync(sdkConfiguration, options);
+              = new GetSessionList.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -103,8 +105,11 @@ public class Sessions {
      * 
      * <p>Create a new active session for the provided user ID.
      * 
-     * <p>**This operation is intended only for use in testing, and is not available for production instances.** If you are looking to generate a user session from the backend,
-     * we recommend using the [Sign-in Tokens](https://clerk.com/docs/reference/backend-api/tag/Sign-in-Tokens#operation/CreateSignInToken) resource instead.
+     * <p>**This operation is intended only for use in testing, and is not available for production
+     * instances.** If you are looking to generate a user session from the backend,
+     * we recommend using the [Sign-in
+     * Tokens](https://clerk.com/docs/reference/backend-api/tag/Sign-in-Tokens#operation/CreateSignInToken)
+     * resource instead.
      * 
      * @return The call builder
      */
@@ -117,8 +122,11 @@ public class Sessions {
      * 
      * <p>Create a new active session for the provided user ID.
      * 
-     * <p>**This operation is intended only for use in testing, and is not available for production instances.** If you are looking to generate a user session from the backend,
-     * we recommend using the [Sign-in Tokens](https://clerk.com/docs/reference/backend-api/tag/Sign-in-Tokens#operation/CreateSignInToken) resource instead.
+     * <p>**This operation is intended only for use in testing, and is not available for production
+     * instances.** If you are looking to generate a user session from the backend,
+     * we recommend using the [Sign-in
+     * Tokens](https://clerk.com/docs/reference/backend-api/tag/Sign-in-Tokens#operation/CreateSignInToken)
+     * resource instead.
      * 
      * @return The response from the API call
      * @throws Exception if the API call fails
@@ -132,8 +140,11 @@ public class Sessions {
      * 
      * <p>Create a new active session for the provided user ID.
      * 
-     * <p>**This operation is intended only for use in testing, and is not available for production instances.** If you are looking to generate a user session from the backend,
-     * we recommend using the [Sign-in Tokens](https://clerk.com/docs/reference/backend-api/tag/Sign-in-Tokens#operation/CreateSignInToken) resource instead.
+     * <p>**This operation is intended only for use in testing, and is not available for production
+     * instances.** If you are looking to generate a user session from the backend,
+     * we recommend using the [Sign-in
+     * Tokens](https://clerk.com/docs/reference/backend-api/tag/Sign-in-Tokens#operation/CreateSignInToken)
+     * resource instead.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -142,7 +153,7 @@ public class Sessions {
      */
     public CreateSessionResponse create(Optional<? extends CreateSessionRequestBody> request, Optional<Options> options) throws Exception {
         RequestOperation<Optional<? extends CreateSessionRequestBody>, CreateSessionResponse> operation
-              = new CreateSession.Sync(sdkConfiguration, options);
+              = new CreateSession.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -187,7 +198,7 @@ public class Sessions {
                 .sessionId(sessionId)
                 .build();
         RequestOperation<GetSessionRequest, GetSessionResponse> operation
-              = new GetSession.Sync(sdkConfiguration, options);
+              = new GetSession.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -239,7 +250,7 @@ public class Sessions {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<RefreshSessionRequest, RefreshSessionResponse> operation
-              = new RefreshSession.Sync(sdkConfiguration, options);
+              = new RefreshSession.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -247,7 +258,8 @@ public class Sessions {
      * Revoke a session
      * 
      * <p>Sets the status of a session as "revoked", which is an unauthenticated state.
-     * In multi-session mode, a revoked session will still be returned along with its client object, however the user will need to sign in again.
+     * In multi-session mode, a revoked session will still be returned along with its client object,
+     * however the user will need to sign in again.
      * 
      * @return The call builder
      */
@@ -259,7 +271,8 @@ public class Sessions {
      * Revoke a session
      * 
      * <p>Sets the status of a session as "revoked", which is an unauthenticated state.
-     * In multi-session mode, a revoked session will still be returned along with its client object, however the user will need to sign in again.
+     * In multi-session mode, a revoked session will still be returned along with its client object,
+     * however the user will need to sign in again.
      * 
      * @param sessionId The ID of the session
      * @return The response from the API call
@@ -273,7 +286,8 @@ public class Sessions {
      * Revoke a session
      * 
      * <p>Sets the status of a session as "revoked", which is an unauthenticated state.
-     * In multi-session mode, a revoked session will still be returned along with its client object, however the user will need to sign in again.
+     * In multi-session mode, a revoked session will still be returned along with its client object,
+     * however the user will need to sign in again.
      * 
      * @param sessionId The ID of the session
      * @param options additional options
@@ -287,7 +301,7 @@ public class Sessions {
                 .sessionId(sessionId)
                 .build();
         RequestOperation<RevokeSessionRequest, RevokeSessionResponse> operation
-              = new RevokeSession.Sync(sdkConfiguration, options);
+              = new RevokeSession.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -336,7 +350,7 @@ public class Sessions {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<CreateSessionTokenRequest, CreateSessionTokenResponse> operation
-              = new CreateSessionToken.Sync(sdkConfiguration, options);
+              = new CreateSessionToken.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -389,7 +403,7 @@ public class Sessions {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<CreateSessionTokenFromTemplateRequest, CreateSessionTokenFromTemplateResponse> operation
-              = new CreateSessionTokenFromTemplate.Sync(sdkConfiguration, options);
+              = new CreateSessionTokenFromTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
